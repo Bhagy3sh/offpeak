@@ -1,0 +1,80 @@
+# ⚡ Offpeak
+
+**Find the cheapest and greenest time to run your washing machine, dishwasher, tumble dryer or electric car charger in the UK.**
+
+Live app: _add your Streamlit link here_
+
+<!-- Add a screenshot: save it as docs/screenshot.png and uncomment the next line. -->
+<!-- ![Offpeak web app](docs/screenshot.png) -->
+
+## The problem
+
+Electricity in Great Britain changes price and carbon intensity every half hour. On a tariff like Agile Octopus, the same wash can cost 30p at 6pm and almost nothing at 3am, and on windy nights the electricity is much cleaner. The data is public, but nobody checks two APIs before running the dishwasher.
+
+Offpeak does it for you. Enter your postcode and appliance, and it tells you when to start.
+
+## What it does
+
+- Looks up your region from your postcode.
+- Fetches live half-hourly **Agile Octopus prices** and the **National Grid carbon intensity forecast** for your region.
+- Finds the best continuous window for your appliance's run time, optimising for **lowest cost**, **lowest carbon**, or **a balance of both**.
+- Shows how much you save and how much carbon you avoid compared with starting now.
+- Works as a **web app**, a **command-line tool**, and a **daily Telegram message**.
+
+## Run it yourself
+
+Needs Python 3.10 or newer. On Windows (PowerShell):
+
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\streamlit run app.py
+```
+
+Command line:
+
+```
+.venv\Scripts\python -m offpeak --postcode "SW1A 1AA" --appliance washing-machine
+.venv\Scripts\python -m offpeak --postcode "M1 1AE" --appliance ev --objective carbon --finish-by 07:00
+```
+
+Options: `--appliance {washing-machine,dishwasher,tumble-dryer,ev}`, `--kwh`, `--hours`, `--objective {price,carbon,balanced}`, `--finish-by HH:MM`, `--telegram`.
+
+Tests (no internet needed):
+
+```
+.venv\Scripts\python -m pytest -q
+```
+
+## Daily Telegram message
+
+A GitHub Actions workflow ([.github/workflows/daily-telegram.yml](.github/workflows/daily-telegram.yml)) runs every evening after tomorrow's prices are published and sends the best time to Telegram. Setup steps are at the top of that file. The bot token is stored as a GitHub secret, never in the code.
+
+## How it works
+
+| File | Job |
+|---|---|
+| `offpeak/sources.py` | Talks to the two APIs. The only code that uses the internet. |
+| `offpeak/planner.py` | Pure logic: joins prices and carbon into half-hour slots, finds every possible window, ranks them. |
+| `offpeak/appliances.py` | Typical energy use and run time for each appliance. |
+| `offpeak/cli.py` | Command-line tool. |
+| `offpeak/notify.py` | Sends the result on Telegram. |
+| `app.py` | Streamlit web app with charts. |
+| `tests/` | Tests using made-up data, so they run without the internet. |
+
+Keeping the network code separate from the planning logic means the logic can be tested with made-up data.
+
+## Data sources
+
+Both are free and need no API key.
+
+- [Octopus Energy API](https://developer.octopus.energy/): Agile half-hourly unit rates, including VAT.
+- [Carbon Intensity API](https://carbonintensity.org.uk/) by National Grid ESO: regional 48-hour carbon forecast.
+
+## Limitations
+
+- **Money savings only apply to people on Agile Octopus** or a similar half-hourly tariff. The carbon advice is useful to everyone.
+- **Tomorrow's prices appear around 4pm UK time**, so late at night the planner can only see a few hours of prices. Carbon forecasts go 48 hours ahead.
+- **Great Britain only.** Northern Ireland has a separate electricity grid and isn't covered by either data source.
+- **Appliance energy figures are estimates.** You can change them.
+- The carbon figures are **forecasts**, not measurements.

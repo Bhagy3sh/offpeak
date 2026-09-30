@@ -1,0 +1,36 @@
+# Sends tomorrow's best time to Telegram every evening.
+#
+# Setup, once, in the GitHub repository:
+#   Settings -> Secrets and variables -> Actions
+#     Secrets:   OFFPEAK_TELEGRAM_TOKEN, OFFPEAK_TELEGRAM_CHAT_ID
+#     Variables: OFFPEAK_POSTCODE (e.g. SW1A 1AA)
+#                OFFPEAK_APPLIANCE (optional, default washing-machine)
+# Then Actions -> Daily Telegram -> Run workflow to test it straight away.
+name: Daily Telegram
+
+on:
+  schedule:
+    # 17:00 UTC = 6pm in summer (BST), 5pm in winter (GMT).
+    # Octopus publishes tomorrow's prices around 4pm UK time.
+    # GitHub can start scheduled runs a few minutes late.
+    - cron: "0 17 * * *"
+  workflow_dispatch: # adds a "Run workflow" button for testing
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Send plan
+        env:
+          OFFPEAK_TELEGRAM_TOKEN: ${{ secrets.OFFPEAK_TELEGRAM_TOKEN }}
+          OFFPEAK_TELEGRAM_CHAT_ID: ${{ secrets.OFFPEAK_TELEGRAM_CHAT_ID }}
+          POSTCODE: ${{ vars.OFFPEAK_POSTCODE }}
+          APPLIANCE: ${{ vars.OFFPEAK_APPLIANCE || 'washing-machine' }}
+          PYTHONIOENCODING: utf-8
+        run: python -m offpeak --postcode "$POSTCODE" --appliance "$APPLIANCE" --telegram

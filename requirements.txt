@@ -1,0 +1,8 @@
+requests>=2.31
+charset-normalizer>=3.0
+truststore>=0.9  # use the system's HTTPS certificates
+pandas>=2.0
+streamlit>=1.35
+altair>=5.0
+tzdata  # time zone data, needed on Windows
+pytest>=8.0

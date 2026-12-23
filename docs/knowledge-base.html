@@ -64,6 +64,59 @@
   .pill.warn { background: var(--warn-soft); color: var(--warn); }
   ul, ol { padding-left: 22px; margin: 0 0 12px; }
   li { margin-bottom: 4px; }
+
+
+  .srcbar { display: inline-block; font-size: 14px; padding: 6px 12px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--line); margin: 0 0 14px; }
+  .srcbar a { text-decoration: none; } .srcbar code { background: transparent; color: var(--accent); }
+  a.gh { text-decoration: none; border-bottom: 1px dotted var(--accent); } a.gh code { color: var(--accent); }
+  .repo { display: block; margin: 0 0 14px; font-size: 13px; }
+  /* keyword boxes */
+  details.kw { background: var(--panel); border: 1px dashed var(--accent); border-radius: 12px; padding: 6px 16px 10px; margin: 22px 0 6px; }
+  details.kw summary { color: var(--accent); font-weight: 700; }
+  details.kw summary .n { color: var(--muted); font-weight: 400; }
+  details.kw ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  details.kw li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  details.kw li:first-child { border-top: none; }
+  a.src { display: inline-block; font-size: 12.5px; padding: 0 8px; margin-left: 4px; border-radius: 99px; background: var(--accent-soft); text-decoration: none; white-space: nowrap; }
+  a.src:hover { text-decoration: underline; }
+  .sw { display: inline-block; padding: 6px 12px; border-radius: 8px; font: 600 12.5px ui-monospace, Consolas, monospace; margin: 0 6px 6px 0; }
+  /* annotated mock-up of the new UI (always dark, like the real app) */
+  .mock { position: relative; max-width: 560px; margin: 16px auto 20px; padding: 16px; border-radius: 16px; color: #E8EEF7; font-size: 13px;
+          background: radial-gradient(500px 260px at 90% -10%, rgba(200,255,61,.12), transparent 60%), #070B14; border: 1px solid #1d2638; }
+  .mock .bd { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%;
+              background: #FF6B6B; color: #fff; font: 700 11px system-ui; margin-left: 8px; vertical-align: middle; flex: none; }
+  .m-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .m-logo { font-size: 18px; font-weight: 700; } .m-logo b { color: #C8FF3D; text-shadow: 0 0 14px rgba(200,255,61,.6); }
+  .m-live { font-size: 11px; color: #8A97AD; display: flex; align-items: center; gap: 6px; }
+  .m-live i { width: 7px; height: 7px; border-radius: 50%; background: #C8FF3D; display: inline-block; }
+  .m-step { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8A97AD; margin: 10px 0 5px; }
+  .m-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .m-pills span:not(.bd), .m-chips span:not(.bd) { padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.14); }
+  .m-pills .on { background: rgba(200,255,61,.16); border-color: #C8FF3D; color: #C8FF3D; }
+  .m-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .m-input { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .m-seg, .m-tabs { display: inline-flex; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; overflow: hidden; }
+  .m-seg u, .m-tabs u { text-decoration: none; padding: 6px 10px; } .m-seg u.on, .m-tabs u.on { background: rgba(200,255,61,.16); color: #C8FF3D; }
+  .m-hero { margin-top: 12px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(200,255,61,.3);
+            background: linear-gradient(160deg, rgba(200,255,61,.10), rgba(16,24,39,.85) 55%); }
+  .m-eye { font-size: 10px; letter-spacing: .16em; color: #C8FF3D; }
+  .m-big { font: 700 64px/1 ui-monospace, Consolas, monospace; color: #C8FF3D; text-shadow: 0 0 28px rgba(200,255,61,.45); margin: 4px 0; }
+  .m-cells { display: flex; gap: 8px; margin-top: 10px; align-items: stretch; flex-wrap: wrap; }
+  .m-cells div { flex: 1 1 100px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); }
+  .m-cells small { display: block; font-size: 9px; letter-spacing: .1em; color: #8A97AD; } .m-cells b { font-size: 16px; }
+  .m-cells .c1 b { color: #FFB547; } .m-cells .c2 b { color: #C8FF3D; } .m-cells .c3 b { color: #3DDC97; }
+  .m-now { margin-top: 10px; padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(255,107,107,.4); background: rgba(255,255,255,.04); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .m-now i { width: 9px; height: 9px; border-radius: 50%; background: #FF6B6B; box-shadow: 0 0 10px #FF6B6B; display: inline-block; }
+  .m-card { margin-top: 10px; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.045); }
+  .m-btns { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+  .m-btns span:not(.bd) { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); }
+  .m-btns .p { background: #C8FF3D; color: #0A0F1A; font-weight: 700; border-color: #C8FF3D; }
+  .m-n1 { color: #C8FF3D; font: 700 20px ui-monospace, Consolas, monospace; } .m-n2 { color: #3DDC97; font: 700 20px ui-monospace, Consolas, monospace; }
+  .m-chart { margin-top: 10px; display: flex; gap: 10px; align-items: flex-start; }
+  .m-bars { flex: 1; height: 70px; display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .m-bars i { flex: 1; background: #7A5C26; border-radius: 2px 2px 0 0; } .m-bars i.g { background: #C8FF3D; }
+  .m-chips { display: flex; gap: 6px; margin-top: 10px; align-items: center; }
+  ol.uilist { padding-left: 24px; } ol.uilist li { margin-bottom: 10px; }
   /* flow diagram */
   .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 16px 0; }
   .flow .box { flex: 1 1 150px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
@@ -95,41 +148,50 @@
 <nav class="side" aria-label="Contents">
   <div class="brand">⚡ Offpeak</div>
   <div class="sub">Knowledge base</div>
+  <a class="repo" href="https://github.com/Bhagy3sh/offpeak" target="_blank" rel="noopener">🐙 GitHub: Bhagy3sh/offpeak</a>
   <div class="grp">Start here</div>
   <a href="#what">1. What is Offpeak?</a>
   <a href="#concepts">2. Ideas you need first</a>
   <a href="#bigpicture">3. The big picture</a>
   <a href="#files">4. Project map</a>
-  <div class="grp">The code</div>
-  <a href="#sources">5. sources.py (data in)</a>
-  <a href="#planner">6. planner.py (the brain)</a>
+  <div class="grp">The core code</div>
+  <a href="#sources">5. sources.py: getting data in</a>
+  <a href="#planner">6. planner.py: the brain</a>
   <a href="#demo">7. Try the algorithm</a>
   <a href="#appliances">8. appliances.py</a>
-  <a href="#cli">9. cli.py (terminal)</a>
-  <a href="#app">10. app.py (web app)</a>
-  <a href="#notify">11. notify.py (Telegram)</a>
+  <a href="#cli">9. cli.py: the terminal tool</a>
+  <a href="#notify">10. notify.py: Telegram</a>
+  <div class="grp">The new web UI</div>
+  <a href="#app">11. The web app: how Streamlit runs it</a>
+  <a href="#uidesign">12. The new UI is designed around behaviour</a>
+  <a href="#uimap">13. The new UI, screen by screen</a>
+  <a href="#uistyle">14. Styling the UI: CSS inside Streamlit</a>
+  <a href="#uimemory">15. Remembering things: URL, session, cache</a>
+  <a href="#uichart">16. The timeline chart</a>
+  <a href="#helpers">17. New planner helpers (for the UI)</a>
+  <a href="#reminder">18. reminder.py: calendar reminders (.ics)</a>
   <div class="grp">Around the code</div>
-  <a href="#trace">12. One request, start to end</a>
-  <a href="#tests">13. Tests</a>
-  <a href="#automation">14. GitHub Actions</a>
-  <a href="#python">15. Python features used</a>
-  <a href="#decisions">16. Design decisions & bugs fixed</a>
-  <a href="#limits">17. Limits & honesty</a>
-  <a href="#status">18. Status & next steps</a>
-  <a href="#interview">19. Interview Q&amp;A</a>
-  <a href="#glossary">20. Glossary</a>
-  <a href="#cheatsheet">21. Command cheat sheet</a>
+  <a href="#trace">19. One request, start to end</a>
+  <a href="#tests">20. Tests</a>
+  <a href="#automation">21. GitHub Actions: automation</a>
+  <a href="#python">22. Python features used (and where)</a>
+  <a href="#decisions">23. Design decisions &amp; bugs fixed</a>
+  <a href="#limits">24. Limits &amp; honesty</a>
+  <a href="#status">25. Status &amp; next steps</a>
+  <a href="#interview">26. Interview Q&amp;A</a>
+  <a href="#glossary">27. Glossary</a>
+  <a href="#cheatsheet">28. Command cheat sheet</a>
 </nav>
 
 <main>
 
 <header>
   <h1>Offpeak: how it works</h1>
-  <p class="lede">A guided tour of the whole project for someone who knows Python basics but is new to APIs, dataclasses, testing, and deployment. Every section links back to real files in the repository.</p>
-  <p><span class="pill">Python</span> <span class="pill">Streamlit</span> <span class="pill">REST APIs</span> <span class="pill">pytest</span> <span class="pill">GitHub Actions</span> <span class="pill">Telegram Bot API</span></p>
+  <p class="lede">A guided tour of the whole project for someone who knows Python basics but is new to APIs, dataclasses, testing, and deployment. Every section links back to real files in the repository, and every new concept ends with a <b>🔑 Keywords</b> box that explains the terms and links to an official or well-known source.</p>
+  <p><span class="pill">Python</span> <span class="pill">Streamlit</span> <span class="pill">REST APIs</span> <span class="pill">pytest</span> <span class="pill">GitHub Actions</span> <span class="pill">Telegram Bot API</span> <span class="pill">CSS</span> <span class="pill">Behaviour design</span> <span class="pill">iCalendar</span></p>
+<div class="note"><b>About the GitHub links</b>File names written like <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener"><code>planner.py</code></a> link to that file on the <code>main</code> branch of <a href="https://github.com/Bhagy3sh/offpeak" target="_blank" rel="noopener">github.com/Bhagy3sh/offpeak</a>. The repository is currently <b>private</b>, so the links open only for people signed in with access. Once the repo is public, they work for everyone.</div>
 </header>
 
-<!-- ===================================================== -->
 <section id="what">
 <h2>1. What is Offpeak?</h2>
 <p>Electricity in Great Britain does not cost the same all day. On a <b>half-hourly tariff</b> such as <i>Agile Octopus</i>, the price per unit of electricity changes every 30 minutes. It might be 30p at 6pm and close to nothing (or even negative) at 3am. The <b>carbon intensity</b> (how much CO₂ is released to make each unit) also changes, mostly with how windy and sunny it is.</p>
@@ -137,7 +199,7 @@
 
 <div class="grid2">
   <div class="card"><b>Three ways to use it</b>
-    <ul><li>A <b>web app</b> (Streamlit) with charts</li><li>A <b>command-line tool</b></li><li>A <b>daily Telegram message</b>, sent by GitHub Actions</li></ul></div>
+    <ul><li>A <b>web app</b> (Streamlit): dark, phone-friendly, with a big "start at" time, charts and a calendar reminder</li><li>A <b>command-line tool</b></li><li>A <b>daily Telegram message</b>, sent by GitHub Actions</li></ul></div>
   <div class="card"><b>Three goals you can choose</b>
     <ul><li><code>price</code>: cheapest</li><li><code>carbon</code>: greenest</li><li><code>balanced</code>: a fair mix of both</li></ul></div>
   <div class="card"><b>Four appliance presets</b>
@@ -146,6 +208,8 @@
 
 <div class="note"><b>Why it exists (the portfolio angle)</b>
 It is a small, finished product with real users, built to be explained line by line in an interview. That is why the code is deliberately simple: standard library plus a few well-known packages, short functions, and tests.</div>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(7)</span></summary><ul><li><b>Agile Octopus</b>: A UK electricity tariff (a price plan) where the price per unit changes every 30 minutes, following the wholesale market. <a class="src" href="https://octopus.energy/smart/agile/" target="_blank" rel="noopener">Source: Octopus Energy ↗</a></li><li><b>Time-of-use pricing</b>: Charging different prices at different times of day, so people use power when demand is low. <a class="src" href="https://en.wikipedia.org/wiki/Time-of-use_pricing" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Carbon intensity</b>: How many grams of CO₂ are released to make one unit (kWh) of electricity right now. It changes with how much wind, sun and gas is on the grid. <a class="src" href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Source: National Grid ESO / Carbon Intensity API ↗</a></li><li><b>API</b>: A way for one program to ask another program for data, usually over the internet. Offpeak asks two APIs for prices and carbon. <a class="src" href="https://developer.mozilla.org/en-US/docs/Glossary/API" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>CLI (command-line interface)</b>: A program you use by typing commands in a terminal instead of clicking buttons. <a class="src" href="https://en.wikipedia.org/wiki/Command-line_interface" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Web application</b>: A program you use in a browser. Offpeak's is built with Streamlit. <a class="src" href="https://en.wikipedia.org/wiki/Web_application" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Telegram bot</b>: An automated account on Telegram that can send you messages. Offpeak uses one to send the daily plan. <a class="src" href="https://core.telegram.org/bots" target="_blank" rel="noopener">Source: Telegram ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
@@ -170,6 +234,8 @@ It is a small, finished product with real users, built to be explained line by l
 
 <h3>UTC vs UK time</h3>
 <p>The clocks go forward in summer (BST) and back in winter (GMT), which makes date maths painful. The rule used throughout the project: <b>store and calculate everything in UTC, and only convert to UK time when showing it to a human.</b> Every <code>datetime</code> has a timezone attached ("aware"). Naive datetimes are never used.</p>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(8)</span></summary><ul><li><b>kWh (kilowatt-hour)</b>: The unit electricity is sold in: one kilowatt of power used for one hour. A bigger number means more energy used. <a class="src" href="https://en.wikipedia.org/wiki/Kilowatt-hour" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Unit rate (p/kWh)</b>: The price you pay for one kWh, in pence. Agile's unit rate changes every half hour. <a class="src" href="https://developer.octopus.energy/rest/" target="_blank" rel="noopener">Source: Octopus Energy developer docs ↗</a></li><li><b>gCO₂/kWh</b>: Grams of carbon dioxide per kWh. The unit the Carbon Intensity API reports in. Lower is greener. <a class="src" href="https://carbon-intensity.github.io/api-definitions/" target="_blank" rel="noopener">Source: Carbon Intensity API definitions ↗</a></li><li><b>Distribution network operator (region)</b>: The company that runs the local power lines. Great Britain has 14 regions, and Agile prices differ by region. <a class="src" href="https://en.wikipedia.org/wiki/Distribution_network_operator" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>UTC</b>: The world's reference time. It never changes for summer or winter, which makes it safe for calculations. <a class="src" href="https://en.wikipedia.org/wiki/Coordinated_Universal_Time" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>BST and daylight saving</b>: British Summer Time is UTC+1. The UK moves its clocks forward in spring and back in autumn, which is why code must not assume "UK time = UTC". <a class="src" href="https://en.wikipedia.org/wiki/British_Summer_Time" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Aware vs naive datetime</b>: An <i>aware</i> datetime carries its time zone. A <i>naive</i> one does not, so Python cannot tell what moment it really means. Offpeak only uses aware ones. <a class="src" href="https://docs.python.org/3/library/datetime.html#aware-and-naive-objects" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>ISO 8601</b>: The standard way of writing dates and times as text, such as <code>2026-01-15T12:00Z</code>. APIs use it so everyone reads the same thing. <a class="src" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
@@ -179,46 +245,53 @@ It is a small, finished product with real users, built to be explained line by l
 
 <div class="flow">
   <div class="box"><b>1. Postcode</b>Typed by the user, cleaned and checked</div><div class="arrow">→</div>
-  <div class="box"><b>2. Fetch</b><code>sources.py</code> calls two APIs over the internet</div><div class="arrow">→</div>
+  <div class="box"><b>2. Fetch</b><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/sources.py" target="_blank" rel="noopener" title="Open sources.py on GitHub"><code>sources.py</code></a> calls two APIs over the internet</div><div class="arrow">→</div>
   <div class="box"><b>3. Merge</b>Prices + carbon joined into half-hour <code>Slot</code>s</div><div class="arrow">→</div>
-  <div class="box"><b>4. Plan</b><code>planner.py</code> tries every window and ranks them</div><div class="arrow">→</div>
+  <div class="box"><b>4. Plan</b><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open planner.py on GitHub"><code>planner.py</code></a> tries every window and ranks them</div><div class="arrow">→</div>
   <div class="box"><b>5. Show</b>Text for the terminal/Telegram, or charts for the web</div>
 </div>
 
 <div class="card">
 <b>The key design idea: keep the network separate from the logic.</b>
-<p style="margin-top:6px">Only <code>sources.py</code> touches the internet. <code>planner.py</code> is "pure": give it a list of slots, get a plan back, with no side effects. That means we can test the planner with made-up numbers in milliseconds, without Wi-Fi, and without the real APIs changing under our feet.</p>
+<p style="margin-top:6px">Only <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/sources.py" target="_blank" rel="noopener" title="Open sources.py on GitHub"><code>sources.py</code></a> touches the internet. <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open planner.py on GitHub"><code>planner.py</code></a> is "pure": give it a list of slots, get a plan back, with no side effects. That means we can test the planner with made-up numbers in milliseconds, without Wi-Fi, and without the real APIs changing under our feet.</p>
 </div>
 
 <h3>Who depends on whom</h3>
 <pre><code>app.py ─────┐
-cli.py ─────┼──▶ planner.py   (pure logic: Slot, Window, Plan, ...)
-            ├──▶ sources.py   (the ONLY file that uses the network)
-            ├──▶ appliances.py (presets: kWh + hours)
-cli.py ─────┴──▶ notify.py    (only if --telegram is passed)
+cli.py ─────┼──▶ planner.py    (pure logic: Slot, Window, Plan, day_label, countdown, price_level ...)
+            ├──▶ sources.py    (the ONLY file that uses the network)
+            ├──▶ appliances.py (presets: kWh, hours, runs per week)
+app.py ─────┼──▶ reminder.py   (pure logic: builds the .ics calendar file)
+cli.py ─────┴──▶ notify.py     (only if --telegram is passed)
 
-tests/ ──▶ planner.py, sources.py (pure helpers only), notify.py (with a fake requests.post)</code></pre>
-<p>Arrows point from "uses" to "is used". Nothing imports <code>app.py</code> or <code>cli.py</code>, so they are the outer layer. <code>planner.py</code> imports nothing from the project at all.</p>
+tests/ ──▶ planner.py, reminder.py, sources.py (pure helpers only), notify.py (with a fake requests.post)</code></pre>
+<p>Arrows point from "uses" to "is used". Nothing imports <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a> or <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/cli.py" target="_blank" rel="noopener" title="Open cli.py on GitHub"><code>cli.py</code></a>, so they are the outer layer. <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open planner.py on GitHub"><code>planner.py</code></a> imports nothing from the project at all.</p>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(6)</span></summary><ul><li><b>Pipeline</b>: A chain of steps where the output of one is the input of the next: fetch → merge → plan → show. <a class="src" href="https://en.wikipedia.org/wiki/Pipeline_(software)" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Pure function</b>: A function whose result depends only on its inputs and which changes nothing outside itself. Easy to test. <a class="src" href="https://en.wikipedia.org/wiki/Pure_function" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Side effect</b>: Anything a function does besides returning a value: printing, writing a file, calling the internet. <a class="src" href="https://en.wikipedia.org/wiki/Side_effect_(computer_science)" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Separation of concerns</b>: Splitting a program so each part has one job. Offpeak keeps "getting data" apart from "deciding what to do". <a class="src" href="https://en.wikipedia.org/wiki/Separation_of_concerns" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Module and import</b>: A module is a <code>.py</code> file. <code>import</code> lets one file use code from another. <a class="src" href="https://docs.python.org/3/tutorial/modules.html" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>Unit test</b>: A small automatic check of one piece of code, such as "does this function return the right answer?". <a class="src" href="https://en.wikipedia.org/wiki/Unit_testing" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="files">
 <h2>4. Project map</h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/tree/main/offpeak" target="_blank" rel="noopener"><code>offpeak/</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/tree/main/tests" target="_blank" rel="noopener"><code>tests/</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/tree/main/.github/workflows" target="_blank" rel="noopener"><code>.github/workflows/</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/requirements.txt" target="_blank" rel="noopener"><code>requirements.txt</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/README.md" target="_blank" rel="noopener"><code>README.md</code></a></p>
 <div class="tbl-wrap"><table>
 <tr><th>File</th><th>Job</th><th>Touches network?</th></tr>
-<tr><td><code>offpeak/sources.py</code></td><td>Talks to the Octopus and Carbon Intensity APIs. Validates postcodes. Raises <code>DataSourceError</code> on failure.</td><td><b>Yes</b> (only this file)</td></tr>
-<tr><td><code>offpeak/planner.py</code></td><td>The logic: <code>Slot</code>, <code>Window</code>, <code>merge</code>, <code>candidate_windows</code>, <code>rank</code>, <code>pick_distinct</code>, <code>make_plan</code>, <code>summary</code>.</td><td>No</td></tr>
-<tr><td><code>offpeak/appliances.py</code></td><td>Presets: how many kWh and how many hours each appliance uses.</td><td>No</td></tr>
-<tr><td><code>offpeak/cli.py</code></td><td>Command-line interface built with <code>argparse</code>.</td><td>Via sources</td></tr>
-<tr><td><code>offpeak/__main__.py</code></td><td>Makes <code>python -m offpeak</code> work by calling <code>cli.main()</code>.</td><td>No</td></tr>
-<tr><td><code>offpeak/notify.py</code></td><td>Sends a message through the Telegram Bot API.</td><td>Yes (Telegram only)</td></tr>
-<tr><td><code>app.py</code></td><td>Streamlit web app with Altair charts, 15-minute data cache.</td><td>Via sources</td></tr>
-<tr><td><code>tests/test_planner.py</code></td><td>18 tests with synthetic slots (covers planner and postcode helpers).</td><td>No</td></tr>
-<tr><td><code>tests/test_notify.py</code></td><td>4 tests with a fake <code>requests.post</code>.</td><td>No</td></tr>
-<tr><td><code>.github/workflows/tests.yml</code></td><td>Runs pytest on every push and pull request.</td><td>-</td></tr>
-<tr><td><code>.github/workflows/daily-telegram.yml</code></td><td>Sends the daily plan at 17:00 UTC.</td><td>-</td></tr>
-<tr><td><code>requirements.txt</code></td><td>List of packages to install.</td><td>-</td></tr>
-<tr><td><code>README.md</code>, <code>CLAUDE.md</code>, <code>REMAINING_BLOCKERS.md</code></td><td>Public description, working notes for the AI assistant, and a to-do list of things only the author can do.</td><td>-</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/sources.py" target="_blank" rel="noopener" title="Open offpeak/sources.py on GitHub"><code>offpeak/sources.py</code></a></td><td>Talks to the Octopus and Carbon Intensity APIs. Validates postcodes. Raises <code>DataSourceError</code> on failure.</td><td><b>Yes</b> (only this file)</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open offpeak/planner.py on GitHub"><code>offpeak/planner.py</code></a></td><td>The logic: <code>Slot</code>, <code>Window</code>, <code>merge</code>, <code>candidate_windows</code>, <code>rank</code>, <code>pick_distinct</code>, <code>make_plan</code>, <code>summary</code>, plus the UI helpers <code>day_label</code>, <code>countdown</code>, <code>price_level</code>.</td><td>No</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/appliances.py" target="_blank" rel="noopener" title="Open offpeak/appliances.py on GitHub"><code>offpeak/appliances.py</code></a></td><td>Presets: kWh, run time, and (new) typical runs per week.</td><td>No</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/cli.py" target="_blank" rel="noopener" title="Open offpeak/cli.py on GitHub"><code>offpeak/cli.py</code></a></td><td>Command-line interface built with <code>argparse</code>.</td><td>Via sources</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/__main__.py" target="_blank" rel="noopener" title="Open offpeak/__main__.py on GitHub"><code>offpeak/__main__.py</code></a></td><td>Makes <code>python -m offpeak</code> work by calling <code>cli.main()</code>.</td><td>No</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/reminder.py" target="_blank" rel="noopener" title="Open offpeak/reminder.py on GitHub"><code>offpeak/reminder.py</code></a> <span class="pill">new</span></td><td>Builds a calendar reminder (<code>.ics</code> text) for the best start time. Pure logic.</td><td>No</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/notify.py" target="_blank" rel="noopener" title="Open offpeak/notify.py on GitHub"><code>offpeak/notify.py</code></a></td><td>Sends a message through the Telegram Bot API.</td><td>Yes (Telegram only)</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a></td><td>Streamlit web app: dark "energy" theme, behaviour-designed screen, Altair bar charts, 15-minute data cache.</td><td>Via sources</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/.streamlit/config.toml" target="_blank" rel="noopener" title="Open .streamlit/config.toml on GitHub"><code>.streamlit/config.toml</code></a> <span class="pill">new</span></td><td>Streamlit theme (dark, lime accent) and settings (headless, no usage tracking).</td><td>No</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_planner.py" target="_blank" rel="noopener" title="Open tests/test_planner.py on GitHub"><code>tests/test_planner.py</code></a></td><td>18 tests with synthetic slots (covers planner and postcode helpers).</td><td>No</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_ui_helpers.py" target="_blank" rel="noopener" title="Open tests/test_ui_helpers.py on GitHub"><code>tests/test_ui_helpers.py</code></a> <span class="pill">new</span></td><td>14 tests for <code>day_label</code>, <code>countdown</code>, <code>price_level</code> and the <code>.ics</code> builder.</td><td>No</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_notify.py" target="_blank" rel="noopener" title="Open tests/test_notify.py on GitHub"><code>tests/test_notify.py</code></a></td><td>4 tests with a fake <code>requests.post</code>.</td><td>No</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/.github/workflows/tests.yml" target="_blank" rel="noopener" title="Open .github/workflows/tests.yml on GitHub"><code>.github/workflows/tests.yml</code></a></td><td>Runs pytest on every push and pull request.</td><td>-</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/.github/workflows/daily-telegram.yml" target="_blank" rel="noopener" title="Open .github/workflows/daily-telegram.yml on GitHub"><code>.github/workflows/daily-telegram.yml</code></a></td><td>Sends the daily plan at 17:00 UTC.</td><td>-</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/requirements.txt" target="_blank" rel="noopener" title="Open requirements.txt on GitHub"><code>requirements.txt</code></a></td><td>List of packages to install.</td><td>-</td></tr>
+<tr><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/README.md" target="_blank" rel="noopener" title="Open README.md on GitHub"><code>README.md</code></a>, <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/CLAUDE.md" target="_blank" rel="noopener" title="Open CLAUDE.md on GitHub"><code>CLAUDE.md</code></a>, <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/REMAINING_BLOCKERS.md" target="_blank" rel="noopener" title="Open REMAINING_BLOCKERS.md on GitHub"><code>REMAINING_BLOCKERS.md</code></a></td><td>Public description, working notes for the AI assistant, and a to-do list of things only the author can do.</td><td>-</td></tr>
 </table></div>
 
 <h3>Dependencies (<code>requirements.txt</code>)</h3>
@@ -226,18 +299,21 @@ tests/ ──▶ planner.py, sources.py (pure helpers only), notify.py (with a f
 <tr><th>Package</th><th>Why it is there</th></tr>
 <tr><td><code>requests</code></td><td>Making HTTP calls to the APIs and to Telegram.</td></tr>
 <tr><td><code>truststore</code></td><td>Makes <code>requests</code> trust the operating system's HTTPS certificates. Fixes errors on school/office networks that inspect traffic.</td></tr>
-<tr><td><code>streamlit</code></td><td>Turns <code>app.py</code> into a web page without writing HTML/JS.</td></tr>
+<tr><td><code>streamlit</code></td><td>Turns <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a> into a web page without writing HTML/JS. Minimum raised to 1.50 for the new UI's widgets.</td></tr>
 <tr><td><code>altair</code></td><td>Draws the price and carbon charts.</td></tr>
 <tr><td><code>pandas</code></td><td>Required by Streamlit itself; our own code does not use it directly.</td></tr>
 <tr><td><code>tzdata</code></td><td>Time zone database. Windows does not ship one, and <code>zoneinfo</code> needs it for <code>Europe/London</code>.</td></tr>
 <tr><td><code>pytest</code></td><td>Runs the tests.</td></tr>
 <tr><td><code>charset-normalizer</code></td><td>Helper used by <code>requests</code> to detect text encodings.</td></tr>
 </table></div>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(8)</span></summary><ul><li><b>Package</b>: A folder of modules with an <code>__init__.py</code>. <a class="gh" href="https://github.com/Bhagy3sh/offpeak/tree/main/offpeak" target="_blank" rel="noopener" title="Open offpeak/ on GitHub"><code>offpeak/</code></a> is a package, which is why we write <code>from offpeak.planner import …</code>. <a class="src" href="https://docs.python.org/3/tutorial/modules.html#packages" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>requirements.txt</b>: A plain list of the packages the project needs. <code>pip install -r requirements.txt</code> installs them all. <a class="src" href="https://pip.pypa.io/en/stable/reference/requirements-file-format/" target="_blank" rel="noopener">Source: pip docs ↗</a></li><li><b>Virtual environment (.venv)</b>: A private folder of installed packages for one project, so different projects don't clash. <a class="src" href="https://docs.python.org/3/tutorial/venv.html" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>.gitignore</b>: A file that tells Git which files to never track, such as <code>.venv/</code> and secrets. <a class="src" href="https://git-scm.com/docs/gitignore" target="_blank" rel="noopener">Source: Git docs ↗</a></li><li><b>requests</b>: The most popular Python library for making HTTP calls to websites and APIs. <a class="src" href="https://requests.readthedocs.io/en/latest/" target="_blank" rel="noopener">Source: Requests docs ↗</a></li><li><b>truststore</b>: Makes Python trust the operating system's HTTPS certificates, like a browser does. <a class="src" href="https://truststore.readthedocs.io/en/latest/" target="_blank" rel="noopener">Source: truststore docs ↗</a></li><li><b>tzdata</b>: A package holding the world's time-zone rules. Windows doesn't include them, but <code>zoneinfo</code> needs them. <a class="src" href="https://pypi.org/project/tzdata/" target="_blank" rel="noopener">Source: PyPI ↗</a></li><li><b>pandas</b>: A data-analysis library. Streamlit needs it internally; Offpeak's own code does not use it. <a class="src" href="https://pandas.pydata.org/" target="_blank" rel="noopener">Source: pandas ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="sources">
 <h2>5. <code>sources.py</code>: getting data in</h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/sources.py" target="_blank" rel="noopener"><code>offpeak/sources.py</code></a></p>
 <p>This module is the only door to the internet. It uses two free APIs. Neither needs a key or an account.</p>
 
 <h3>The two APIs</h3>
@@ -294,11 +370,14 @@ tests/ ──▶ planner.py, sources.py (pure helpers only), notify.py (with a f
 
 <h4>Why the prices request ends up short</h4>
 <p><code>fetch_all</code> asks for 48 hours of prices, but Octopus only has data up to the end of the next day once it has published (around 4pm). Asking for more simply returns fewer slots. No error is raised.</p>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(13)</span></summary><ul><li><b>HTTP GET</b>: The request a browser sends to read a page. APIs use it too: "give me this data". <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/GET" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>URL and query parameters</b>: The <code>?key=value</code> part of a web address. <code>?postcode=SW1A+1AA</code> is how we tell the API what we want. <a class="src" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>JSON</b>: A text format for data that looks like a Python dict or list. <code>resp.json()</code> turns it into real Python objects. <a class="src" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>HTTP status code</b>: A number the server replies with: 200 means OK, 404 not found, 500 server error. <code>raise_for_status()</code> turns bad ones into Python errors. <a class="src" href="https://requests.readthedocs.io/en/latest/user/quickstart/" target="_blank" rel="noopener">Source: Requests quickstart ↗</a></li><li><b>Timeout</b>: How long to wait for a reply before giving up. Without one, a stuck server could freeze your program forever. <a class="src" href="https://requests.readthedocs.io/en/latest/user/quickstart/#timeouts" target="_blank" rel="noopener">Source: Requests quickstart ↗</a></li><li><b>User-Agent header</b>: A label a program sends to say who it is. Polite API clients identify themselves. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/User-Agent" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>TLS certificate</b>: What proves a website is really who it claims to be when you use HTTPS. Python needs a list of trusted certificates to check it. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>Custom exception</b>: Your own error type (<code>DataSourceError</code>), so callers can catch exactly the failures that matter. <a class="src" href="https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>Exception chaining (raise … from)</b>: <code>raise X from exc</code> keeps the original error attached for debugging. <code>from None</code> hides it. <a class="src" href="https://docs.python.org/3/tutorial/errors.html#exception-chaining" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>Regular expression</b>: A mini-language for describing text patterns, used here to check a postcode's shape. <a class="src" href="https://docs.python.org/3/howto/regex.html" target="_blank" rel="noopener">Source: Python Regex HOWTO ↗</a></li><li><b>Outward code</b>: The first half of a UK postcode (<code>SW1A</code>). It identifies a district. <a class="src" href="https://en.wikipedia.org/wiki/Postcodes_in_the_United_Kingdom" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Dictionary</b>: A collection of key → value pairs. Offpeak uses <code>{time: price}</code> dictionaries. <a class="src" href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>Octopus and Carbon Intensity APIs</b>: The two free data sources, with their official documentation. <a class="src" href="https://developer.octopus.energy/rest/" target="_blank" rel="noopener">Source: Octopus developer docs ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="planner">
 <h2>6. <code>planner.py</code>: the brain</h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener"><code>offpeak/planner.py</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_planner.py" target="_blank" rel="noopener"><code>tests/test_planner.py</code></a></p>
 <p>No network, no printing, no global state. Input: a list of slots. Output: a plan. This is the file that is easiest to test and the best one to explain in an interview.</p>
 
 <h3>The data types</h3>
@@ -368,12 +447,15 @@ tests/ ──▶ planner.py, sources.py (pure helpers only), notify.py (with a f
   62% lower carbon than starting now
   Other good start times: Wed 13:00, Wed 14:30</code></pre>
 <p class="legend">(Illustrative numbers. Real output depends on live data.)</p>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(16)</span></summary><ul><li><b>Dataclass</b>: A class that mostly holds data. Python writes <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> for you. <a class="src" href="https://docs.python.org/3/library/dataclasses.html" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>frozen=True / immutable</b>: Instances cannot be changed after creation, which prevents accidental edits. <a class="src" href="https://docs.python.org/3/library/dataclasses.html#frozen-instances" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>Type hint and <code>X | None</code></b>: A label saying what type a value should be. <code>float | None</code> means "a number or nothing". <a class="src" href="https://peps.python.org/pep-0604/" target="_blank" rel="noopener">Source: PEP 604 ↗</a></li><li><b>from __future__ import annotations</b>: Lets newer type-hint syntax work on older Python versions. <a class="src" href="https://docs.python.org/3/library/__future__.html" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>@property</b>: A method you read like an attribute: <code>w.avg_price</code>, with no brackets. <a class="src" href="https://docs.python.org/3/library/functions.html#property" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>Tuple</b>: An ordered group of values that cannot be changed. A <code>Window</code> stores its slots in one. <a class="src" href="https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>Set</b>: A collection with no duplicates. <code>set(a) | set(b)</code> joins two sets of timestamps. <a class="src" href="https://docs.python.org/3/tutorial/datastructures.html#sets" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>Brute-force search</b>: Try every possibility and keep the best. Fine here because there are fewer than 100 slots. <a class="src" href="https://en.wikipedia.org/wiki/Brute-force_search" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>sorted() with key</b>: Sorts by a value you compute for each item, e.g. each window's average price. <a class="src" href="https://docs.python.org/3/howto/sorting.html#key-functions" target="_blank" rel="noopener">Source: Python Sorting HOWTO ↗</a></li><li><b>Min–max scaling</b>: Squeezing numbers into 0–1 so different units (pence and grams) can be compared fairly. <a class="src" href="https://en.wikipedia.org/wiki/Feature_scaling" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>timedelta</b>: A length of time. You can add it to a datetime, compare it, and even use <code>%</code> on it. <a class="src" href="https://docs.python.org/3/library/datetime.html#timedelta-objects" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>zoneinfo</b>: Python's built-in time-zone support, aware of daylight saving. <code>ZoneInfo("Europe/London")</code>. <a class="src" href="https://docs.python.org/3/library/zoneinfo.html" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>any() and all()</b>: <code>any</code> is True if at least one item passes, <code>all</code> if every item does. <a class="src" href="https://docs.python.org/3/library/functions.html#any" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>zip()</b>: Walks through two lists side by side. <code>zip(run, run[1:])</code> pairs each slot with the next. <a class="src" href="https://docs.python.org/3/library/functions.html#zip" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>next(…, default)</b>: Takes the first item from a generator, or the default if there is none. <a class="src" href="https://docs.python.org/3/library/functions.html#next" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>f-strings and format specs</b>: <code>f"{x:.1f}"</code> puts a number in text with one decimal place. <a class="src" href="https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="demo">
 <h2>7. Try the algorithm</h2>
-<p>This is a JavaScript port of the same logic as <code>planner.py</code>, running on made-up data (8 hours of half-hour slots starting 22:00). Change the appliance or the goal and watch the best window move. Notice how <i>price</i>, <i>carbon</i>, and <i>balanced</i> can pick different times.</p>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener"><code>offpeak/planner.py</code></a></p>
+<p>This is a JavaScript port of the same logic as <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open planner.py on GitHub"><code>planner.py</code></a>, running on made-up data (8 hours of half-hour slots starting 22:00). Change the appliance or the goal and watch the best window move. Notice how <i>price</i>, <i>carbon</i>, and <i>balanced</i> can pick different times.</p>
 
 <div class="demo" id="demo-box">
   <div class="controls">
@@ -416,30 +498,37 @@ tests/ ──▶ planner.py, sources.py (pure helpers only), notify.py (with a f
 <li>Compares the best against "starting now" (the first window) and prints the saving.</li>
 </ol>
 </details>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(3)</span></summary><ul><li><b>JavaScript</b>: The language browsers run. The demo is the same algorithm as <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open planner.py on GitHub"><code>planner.py</code></a>, rewritten in JavaScript so it can run on this page. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>SVG</b>: A way to draw shapes (here, the bars) using text in the page. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/SVG" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>Event listener</b>: Code that runs when something happens, such as you changing a drop-down. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="appliances">
 <h2>8. <code>appliances.py</code></h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/appliances.py" target="_blank" rel="noopener"><code>offpeak/appliances.py</code></a></p>
 <pre><code><span class="k">@dataclass</span>(frozen=True)
 <span class="k">class</span> Appliance:
     name: str
-    kwh: float      <span class="c"># energy used per run</span>
-    hours: float    <span class="c"># how long one run takes</span></code></pre>
+    kwh: float                <span class="c"># energy used per run</span>
+    hours: float              <span class="c"># how long one run takes</span>
+    runs_per_week: int = 3    <span class="c"># NEW: a guess, only for the yearly estimate in the web app</span></code></pre>
 <div class="tbl-wrap"><table>
-<tr><th>Key</th><th>Name</th><th>kWh per run</th><th>Hours</th></tr>
-<tr><td><code>washing-machine</code></td><td>Washing machine</td><td>0.9</td><td>2.0</td></tr>
-<tr><td><code>dishwasher</code></td><td>Dishwasher</td><td>1.1</td><td>2.0</td></tr>
-<tr><td><code>tumble-dryer</code></td><td>Tumble dryer</td><td>2.5</td><td>1.5</td></tr>
-<tr><td><code>ev</code></td><td>Electric car (3 hours at 7 kW)</td><td>21.0</td><td>3.0</td></tr>
+<tr><th>Key</th><th>Name</th><th>kWh per run</th><th>Hours</th><th>Runs / week</th></tr>
+<tr><td><code>washing-machine</code></td><td>Washing machine</td><td>0.9</td><td>2.0</td><td>3</td></tr>
+<tr><td><code>dishwasher</code></td><td>Dishwasher</td><td>1.1</td><td>2.0</td><td>5</td></tr>
+<tr><td><code>tumble-dryer</code></td><td>Tumble dryer</td><td>2.5</td><td>1.5</td><td>2</td></tr>
+<tr><td><code>ev</code></td><td>Electric car (3 hours at 7 kW)</td><td>21.0</td><td>3.0</td><td>3</td></tr>
 </table></div>
-<p>These are <b>rough typical figures</b>. Every model differs, so both the CLI (<code>--kwh</code>, <code>--hours</code>) and the web app (number boxes) let you override them. The dictionary keys double as the allowed values for the CLI's <code>--appliance</code> option, so adding an appliance means adding one line here.</p>
+<p>These are <b>rough typical figures</b>. Every model differs, so both the CLI (<code>--kwh</code>, <code>--hours</code>) and the web app (the "Fine-tune" box) let you override them. The dictionary keys double as the allowed values for the CLI's <code>--appliance</code> option, so adding an appliance means adding one line here.</p>
+<p><b>New:</b> <code>runs_per_week</code> feeds the web app's "If you did this every time" card (<code>saving × runs per week × 52</code>). It's a plain guess, shown in the "Fine-tune" panel so the user can correct it. The planner and CLI ignore it. It has a default value (<code>= 3</code>) so existing code that creates an <code>Appliance</code> with three arguments still works. In a dataclass, fields with defaults must come after fields without.</p>
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(3)</span></summary><ul><li><b>Default field value</b>: In a dataclass, <code>runs_per_week: int = 3</code> means "3 unless told otherwise". Fields with defaults must come last. <a class="src" href="https://docs.python.org/3/library/dataclasses.html" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>Energy vs power</b>: Power (kW) is how fast energy is used. Energy (kWh) is power × time. A 7 kW charger for 3 hours uses 21 kWh. <a class="src" href="https://en.wikipedia.org/wiki/Kilowatt-hour" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Dictionary of presets</b>: A dict maps a short key (<code>"ev"</code>) to an <code>Appliance</code> object. <a class="src" href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="cli">
 <h2>9. <code>cli.py</code>: the terminal tool</h2>
-<p>Run with <code>python -m offpeak --postcode "SW1A 1AA" --appliance washing-machine</code>. The file <code>__main__.py</code> is what makes <code>python -m offpeak</code> work: it imports <code>main</code> and calls <code>sys.exit(main())</code>, so the return value becomes the process exit code.</p>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/cli.py" target="_blank" rel="noopener"><code>offpeak/cli.py</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/__main__.py" target="_blank" rel="noopener"><code>offpeak/__main__.py</code></a></p>
+<p>Run with <code>python -m offpeak --postcode "SW1A 1AA" --appliance washing-machine</code>. The file <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/__main__.py" target="_blank" rel="noopener" title="Open __main__.py on GitHub"><code>__main__.py</code></a> is what makes <code>python -m offpeak</code> work: it imports <code>main</code> and calls <code>sys.exit(main())</code>, so the return value becomes the process exit code.</p>
 
 <div class="tbl-wrap"><table>
 <tr><th>Option</th><th>Meaning</th></tr>
@@ -461,44 +550,14 @@ tests/ ──▶ planner.py, sources.py (pure helpers only), notify.py (with a f
 <li>Print <code>summary(...)</code>. If <code>--telegram</code>, import <code>notify</code> <i>lazily</i> (only then) and send. A failure there prints "Not sent to Telegram" and exits 1.</li>
 </ol>
 <div class="note"><b>Exit codes</b>0 means success and 1 means something went wrong. GitHub Actions uses this: if the daily job fails, the run shows red.</div>
-</section>
 
-<!-- ===================================================== -->
-<section id="app">
-<h2>10. <code>app.py</code>: the web app</h2>
-<p><b>Streamlit</b> turns an ordinary Python script into a web page. There is no HTML, CSS, or JavaScript to write. <i>Every time the user changes a widget, Streamlit re-runs the whole script top to bottom.</i> That model explains most of the file.</p>
-
-<h3>Top to bottom</h3>
-<ol>
-<li><b>Page setup</b>: title "Offpeak", ⚡ icon, centred layout.</li>
-<li><b>Caching</b>:
-<pre><code><span class="k">@st.cache_data</span>(ttl=900, show_spinner="Fetching live prices and carbon forecast…")
-<span class="k">def</span> load(postcode: str):
-    <span class="k">return</span> fetch_all(postcode)</code></pre>
-Because the script re-runs on every click, without a cache it would hit both APIs every time you tweaked a number. <code>cache_data</code> remembers the result for the same postcode for <code>ttl=900</code> seconds (15 minutes). It is faster and kinder to the free APIs.</li>
-<li><b>Sidebar inputs</b>: postcode box, appliance dropdown, energy and run time number boxes, and a radio for the goal. Widget <code>key</code>s include the appliance name (e.g. <code>kwh-ev</code>), so switching appliance resets the numbers to that preset's defaults.</li>
-<li><b>Fetch and handle errors</b>: a bad postcode shows <code>st.error</code>, an API failure shows a friendly "try again in a minute", and <code>st.stop()</code> halts the script so later code does not run on missing data.</li>
-<li><b>Plan</b>: <code>make_plan(slots, hours, kwh, objective, now=now)</code>. If there is none, a warning explains why (usually: the run is longer than the data available late at night).</li>
-<li><b>Headline and metrics</b>: "Start at …", then three <code>st.metric</code> tiles: cost per run (with pounds saved), average price, and carbon (with % lower).</li>
-<li><b>Charts</b>: two Altair step-line charts (price and carbon), each with the recommended window shaded as a translucent rectangle.</li>
-<li><b>Honesty footer</b>: a caption explaining that savings only apply on a half-hourly tariff, that carbon is a forecast, and that appliance figures are estimates.</li>
-</ol>
-
-<div class="warn"><b>Do not switch the charts to DataFrames</b>Chart data is deliberately passed to Altair as <i>plain lists of dicts</i> (<code>alt.Data(values=rows)</code>). Using a pandas DataFrame makes Altair load <code>pyarrow</code>, which failed on the author's Windows machine because the project's file path was longer than Windows' 260-character limit.</div>
-
-<h3>How the chart is built</h3>
-<ul>
-<li><code>mark_line(interpolate="step-after")</code> draws a staircase, which is right because a price holds constant for the full half hour.</li>
-<li><code>shade + line(...)</code> layers two charts in Altair; the <code>+</code> operator overlays them on shared axes.</li>
-<li>Times are converted to UK local time first (<code>uk_iso</code>), so the axis shows what people see on their wall clock.</li>
-<li>Past slots are filtered out (<code>upcoming</code>) so the chart starts from now.</li>
-</ul>
-<div class="note"><b>Not in the web app (yet)</b>The CLI supports <code>--finish-by</code>, but the web app has no deadline input and does not call Telegram.</div>
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(8)</span></summary><ul><li><b>argparse</b>: Python's standard tool for reading command-line options like <code>--postcode</code>. <a class="src" href="https://docs.python.org/3/howto/argparse.html" target="_blank" rel="noopener">Source: Python Argparse tutorial ↗</a></li><li><b>type= validator</b>: A function argparse runs on each value, rejecting bad input with a clear message (<code>positive</code>, <code>hh_mm</code>). <a class="src" href="https://docs.python.org/3/library/argparse.html#type" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>python -m</b>: Runs a package as a program. <code>python -m offpeak</code> runs <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/__main__.py" target="_blank" rel="noopener" title="Open offpeak/__main__.py on GitHub"><code>offpeak/__main__.py</code></a>. <a class="src" href="https://docs.python.org/3/using/cmdline.html#cmdoption-m" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>__main__.py</b>: The file Python runs when a package is started with <code>-m</code>. <a class="src" href="https://docs.python.org/3/library/__main__.html" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>Exit status</b>: A number a program returns to the system: 0 means success, anything else means failure. Automation uses it to spot problems. <a class="src" href="https://en.wikipedia.org/wiki/Exit_status" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>sys.exit()</b>: Ends the program with a chosen exit status. <a class="src" href="https://docs.python.org/3/library/sys.html#sys.exit" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>stderr</b>: The "error" output channel. Messages sent there don't get mixed with normal output. <a class="src" href="https://en.wikipedia.org/wiki/Standard_streams" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Truth-value testing (<code>or</code>)</b>: <code>args.kwh or preset.kwh</code> picks the first value that is "truthy", so a missing option falls back to the preset. <a class="src" href="https://docs.python.org/3/library/stdtypes.html#truth-value-testing" target="_blank" rel="noopener">Source: Python docs ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="notify">
-<h2>11. <code>notify.py</code>: Telegram</h2>
+<h2>10. <code>notify.py</code>: Telegram</h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/notify.py" target="_blank" rel="noopener"><code>offpeak/notify.py</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_notify.py" target="_blank" rel="noopener"><code>tests/test_notify.py</code></a></p>
 <p>A <b>Telegram bot</b> is just an HTTP endpoint. To send a message you POST JSON to <code>https://api.telegram.org/bot&lt;TOKEN&gt;/sendMessage</code> with a <code>chat_id</code> and <code>text</code>. No special library is needed, only <code>requests</code>.</p>
 
 <h3>Setup (done once by the author)</h3>
@@ -517,15 +576,355 @@ Because the script re-runs on every click, without a cache it would hit both API
 <code>from None</code> also hides the original exception from the traceback. A test makes sure the word "SECRET" never appears in the error.</li>
 </ul>
 <div class="warn"><b>Not yet tested for real</b>The sending code is tested only with a fake <code>requests.post</code>. It still needs one real run with a real bot token.</div>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(7)</span></summary><ul><li><b>Telegram Bot API</b>: A set of web addresses you can send requests to in order to control a bot. <a class="src" href="https://core.telegram.org/bots/api" target="_blank" rel="noopener">Source: Telegram ↗</a></li><li><b>sendMessage</b>: The Bot API method that sends a text message to a chat. <a class="src" href="https://core.telegram.org/bots/api#sendmessage" target="_blank" rel="noopener">Source: Telegram ↗</a></li><li><b>BotFather</b>: Telegram's official bot that creates new bots and gives you the token. <a class="src" href="https://core.telegram.org/bots/features" target="_blank" rel="noopener">Source: Telegram ↗</a></li><li><b>Bot token</b>: A secret password for your bot. Anyone with it can control the bot, so it must never be committed to Git. <a class="src" href="https://core.telegram.org/bots" target="_blank" rel="noopener">Source: Telegram ↗</a></li><li><b>HTTP POST</b>: A request that <i>sends</i> data to a server (unlike GET, which asks for data). <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/POST" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>Environment variable</b>: A named setting stored outside your code, so secrets don't end up in Git. <a class="src" href="https://en.wikipedia.org/wiki/Environment_variable" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>os.environ.get</b>: Reads an environment variable from Python, returning <code>None</code> if it isn't set. <a class="src" href="https://docs.python.org/3/library/os.html#os.environ" target="_blank" rel="noopener">Source: Python docs ↗</a></li></ul></details>
+</section>
+
+<!-- ===================================================== -->
+<section id="app">
+<h2>11. The web app: how Streamlit runs it <span class="pill">new UI</span></h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener"><code>app.py</code></a></p>
+<p><b>Streamlit</b> turns an ordinary Python script into a web page. There is no HTML, CSS, or JavaScript to write for the logic. <i>Every time the user changes a widget, Streamlit re-runs the whole script from top to bottom.</i> That one rule explains most of <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a>.</p>
+
+<h3>The script, in the order it runs</h3>
+<ol>
+<li><b>Page set-up</b>: tab title "Offpeak: when to use electricity", ⚡ icon, centred layout, then the CSS is injected (see <a href="#uistyle">Styling</a>).</li>
+<li><b>Read the URL</b>: a saved appliance and postcode, if the page was bookmarked (see <a href="#uimemory">Remembering things</a>).</li>
+<li><b>Inputs</b>: step 1 appliance pills, step 2 postcode and goal, and an optional "Fine-tune" expander.</li>
+<li><b>Fetch data</b> through the cached <code>load()</code>. A bad postcode or a failed API stops the script with a friendly message.</li>
+<li><b>Plan</b>: the <i>same</i> <code>make_plan</code> the terminal uses. If no plan fits, a warning is shown and the script stops.</li>
+<li><b>Show the answer</b>: hero card, "right now" strip, the "do it" card and buttons, the yearly impact card, the timeline charts, alternative times, a habit tip, and an honesty footer.</li>
+</ol>
+
+<h3>Fetching and caching</h3>
+<pre><code><span class="k">@st.cache_data</span>(ttl=900, show_spinner="Fetching live prices and carbon forecast…")
+<span class="k">def</span> load(postcode: str):
+    region, prices, carbon = fetch_all(postcode)
+    <span class="k">return</span> region, prices, carbon, datetime.now(timezone.utc)</code></pre>
+<p>Because the script re-runs on every click, without a cache every tap would call both APIs. <code>cache_data</code> keeps the result for the same postcode for 900 seconds (15 minutes). <b>New:</b> <code>load()</code> now also returns the moment the data was fetched. Because that timestamp is <i>inside</i> the cached result, the "LIVE · updated 14:32" label in the top bar honestly shows when the data was downloaded, not when you opened the page.</p>
+
+<h3>Errors are handled, not shown as crashes</h3>
+<ul>
+<li><code>ValueError</code> (bad postcode) → <code>st.error(...)</code> then <code>st.stop()</code>.</li>
+<li><code>DataSourceError</code> (API down) → "Live data is unavailable right now. Try again in a minute."</li>
+<li>No plan (run longer than the data) → <code>st.warning(...)</code> explaining that tomorrow's prices appear around 4pm.</li>
+</ul>
+
+<div class="note"><b>Streamlit version</b><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/requirements.txt" target="_blank" rel="noopener" title="Open requirements.txt on GitHub"><code>requirements.txt</code></a> now asks for <code>streamlit&gt;=1.50</code> (it was 1.35). The new UI uses newer features such as <code>st.pills</code>, <code>st.segmented_control</code>, <code>width="stretch"</code> and <code>on_click="ignore"</code>.</div>
+<div class="note"><b>Still CLI-only</b>The <code>--finish-by</code> deadline and Telegram sending exist only in the command line. The web app doesn't have them.</div>
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(7)</span></summary><ul><li><b>Streamlit</b>: A Python library that turns a script into a web app with no HTML or JavaScript. <a class="src" href="https://docs.streamlit.io/" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>Rerun model</b>: Every time you click or type, Streamlit runs your script again from the top. Understanding this explains most Streamlit behaviour. <a class="src" href="https://docs.streamlit.io/get-started/fundamentals/main-concepts" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>Widget</b>: A control such as a text box, button or drop-down. Its current value is what the widget function returns. <a class="src" href="https://docs.streamlit.io/get-started/fundamentals/main-concepts" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.cache_data and TTL</b>: Remembers a function's result so the script doesn't re-download data on every rerun. <i>TTL</i> (time to live) is how long it's kept: 900 s = 15 min. <a class="src" href="https://docs.streamlit.io/develop/concepts/architecture/caching" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.stop()</b>: Halts the script at that line so later code doesn't run with missing data. <a class="src" href="https://docs.streamlit.io/develop/api-reference/execution-flow/st.stop" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.set_page_config</b>: Sets the browser tab title, icon and page layout. <a class="src" href="https://docs.streamlit.io/develop/api-reference/configuration/st.set_page_config" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.error / st.warning</b>: Coloured message boxes for problems. <a class="src" href="https://docs.streamlit.io/develop/api-reference/status/st.error" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li></ul></details>
+</section>
+
+<!-- ===================================================== -->
+<section id="uidesign">
+<h2>12. The new UI is designed around behaviour <span class="pill">new UI</span></h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener"><code>app.py</code></a></p>
+<p>The web app was redesigned around a simple question: <i>"How do we get someone to actually change when they run the washing machine?"</i> Showing a chart isn't enough. People need to <b>do</b> something. The top of <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a> says the design follows <b>BJ Fogg's Behavior Model</b>:</p>
+<pre><code>Behaviour  =  Motivation  +  Ability  +  Prompt        (B = MAP)</code></pre>
+<p>A behaviour happens only when you <b>want</b> to (motivation), it's <b>easy</b> enough (ability), and <b>something tells you to do it now</b> (prompt). Take away any one and it doesn't happen. Fogg's "Tiny Habits" method adds a fourth idea: <b>celebrate straight away</b>, because feeling good right after is what makes a habit stick.</p>
+
+<div class="tbl-wrap"><table>
+<tr><th>Fogg idea</th><th>What it means</th><th>How the UI does it</th></tr>
+<tr><td><b>Ability</b></td><td>Make it easy.</td><td>
+  <ul style="margin:0">
+  <li>Two taps to an answer: pick an appliance, pick a goal.</li>
+  <li>Postcode and appliance are saved in the page address, so a bookmark opens ready to go.</li>
+  <li>Plain advice: <i>"set the delay start to about 5h"</i>, or for a car, <i>"schedule charging to start at 02:30"</i>.</li>
+  <li>A big "start at" time and a countdown (<code>countdown()</code>).</li></ul></td></tr>
+<tr><td><b>Motivation</b></td><td>Make them want to.</td><td>
+  <ul style="margin:0">
+  <li>A "Right now" strip: is this moment cheap, average or pricey?</li>
+  <li>"You save 17p" and the carbon percentage in the hero card.</li>
+  <li>An "If you did this every time" card: £ and kg of CO₂ per year, <b>clearly labelled as an estimate</b>.</li></ul></td></tr>
+<tr><td><b>Prompt</b></td><td>Cue them at the right moment.</td><td>
+  <ul style="margin:0">
+  <li>"🔔 Remind me" downloads a calendar event with an alert 10 minutes before the start.</li>
+  <li>A "Make it a habit" card: <i>after something you already do each day, open Offpeak</i>.</li></ul></td></tr>
+<tr><td><b>Celebration</b></td><td>Feel good right away.</td><td>
+  <ul style="margin:0">
+  <li>"✅ I've set it" gives an instant toast message, balloons the first time, and a running tally for this visit.</li></ul></td></tr>
+</table></div>
+
+<div class="warn"><b>Honesty rule</b>The project rule is that yearly figures stay labelled as <i>estimates</i>, and money savings are only claimed "on a half-hourly tariff". Motivation is meant to be accurate, not exaggerated.</div>
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(6)</span></summary><ul><li><b>Fogg Behavior Model (B=MAP)</b>: Behaviour happens when <b>M</b>otivation, <b>A</b>bility and a <b>P</b>rompt come together at the same moment. If any is missing, nothing happens. <a class="src" href="https://behaviormodel.org/" target="_blank" rel="noopener">Source: BJ Fogg, Stanford Behavior Design Lab ↗</a></li><li><b>Motivation</b>: How much you want to do something. Offpeak raises it with real numbers: pence saved, grams avoided. <a class="src" href="https://behaviormodel.org/" target="_blank" rel="noopener">Source: behaviormodel.org ↗</a></li><li><b>Ability</b>: How easy something is. Fewer taps, remembered settings and plain advice make it easier. <a class="src" href="https://behaviormodel.org/" target="_blank" rel="noopener">Source: behaviormodel.org ↗</a></li><li><b>Prompt</b>: The cue that says "do it now". Here: the calendar alert, and the "after your kettle, open Offpeak" habit anchor. <a class="src" href="https://behaviormodel.org/" target="_blank" rel="noopener">Source: behaviormodel.org ↗</a></li><li><b>Tiny Habits and celebration</b>: Make a new habit tiny, attach it to something you already do, and celebrate straight away so it feels good and sticks. <a class="src" href="https://tinyhabits.com/" target="_blank" rel="noopener">Source: Tiny Habits (BJ Fogg) ↗</a></li><li><b>BJ Fogg</b>: The Stanford researcher who created the model. <a class="src" href="https://en.wikipedia.org/wiki/BJ_Fogg" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li></ul></details>
+</section>
+
+<!-- ===================================================== -->
+<section id="uimap">
+<h2>13. The new UI, screen by screen <span class="pill">new UI</span></h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener"><code>app.py</code></a></p>
+<p>Here is the page from top to bottom. The numbered badges on the mock-up match the list underneath. (The mock-up is a drawing with illustrative numbers, not a live screenshot.)</p>
+
+<div class="mock" aria-label="Annotated mock-up of the Offpeak web app">
+  <div class="m-top"><span class="m-logo">⚡ off<b>peak</b></span><span class="m-live"><i></i>LIVE · updated 14:32</span><span class="bd">1</span></div>
+  <div class="m-step">1 · What are you running?</div>
+  <div class="m-pills"><span class="on">🧺 Washing machine</span><span>🍽️ Dishwasher</span><span>👕 Tumble dryer</span><span>🚗 Electric car</span><span class="bd">2</span></div>
+  <div class="m-step">2 · Where, and what matters most?</div>
+  <div class="m-row"><span class="m-input">SW1A 1AA</span><span class="m-seg"><u class="on">💷 Cheapest</u><u>🌱 Greenest</u><u>⚖️ Balanced</u></span><span class="bd">3</span></div>
+  <div class="m-hero">
+    <div class="m-eye">BEST TIME TO START · London <span class="bd">4</span></div>
+    <div class="m-big">02:30</div>
+    <div class="m-when">Tomorrow · finishes <b>04:30</b> · <b>in 11h 58m</b></div>
+    <div class="m-cells"><div class="c1"><small>COST PER RUN</small><b>about 4p</b></div><div class="c2"><small>YOU SAVE</small><b>17p</b></div><div class="c3"><small>CARBON</small><b>85 g/kWh</b></div><span class="bd">5</span></div>
+  </div>
+  <div class="m-now"><i></i>Right now: <b>24.3 p/kWh</b> · pricey. Hold off if you can. <span class="bd">6</span></div>
+  <div class="m-card"><b>Do it in 10 seconds</b><br>Load it, then set the <b>delay start to about 12h</b>. <span class="bd">7</span>
+    <div class="m-btns"><span class="p">✅ I've set it</span><span>🔔 Remind me</span><span class="bd">8</span></div></div>
+  <div class="m-card"><b>If you did this every time</b><br><span class="m-n1">£27</span> a year · <span class="m-n2">11 kg</span> less CO₂ a year <span class="bd">9</span></div>
+  <div class="m-chart"><div class="m-tabs"><u class="on">💷 Price</u><u>🌱 Carbon</u></div>
+    <div class="m-bars"><i style="height:78%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:34%"></i><i class="g" style="height:14%"></i><i class="g" style="height:8%"></i><i class="g" style="height:6%"></i><i class="g" style="height:10%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:92%"></i></div>
+    <span class="bd">10</span></div>
+  <div class="m-chips"><span>Wed 13:00</span><span>Wed 14:30</span><span class="bd">11</span></div>
+</div>
+
+<ol class="uilist">
+<li><b>Top bar.</b> Logo and a pulsing "LIVE" dot with the time the data was fetched. It's a <code>st.empty()</code> placeholder reserved at the top, then filled with <code>topbar.markdown(...)</code> after the data loads, because the fetch time isn't known until then.</li>
+<li><b>Step 1: appliance pills.</b> <code>st.pills</code> with emoji labels from <code>APPLIANCE_LABELS</code>. The saved choice from the URL is the default. If the user un-selects (pills can return <code>None</code>), <code>... or saved_appliance</code> falls back.</li>
+<li><b>Step 2: postcode and goal.</b> A text box and a segmented control (<code>💷 Cheapest · 🌱 Greenest · ⚖️ Balanced</code>) in two columns sized <code>[2, 3]</code>. Behind the scenes these are still the same <code>price / carbon / balanced</code> objectives. A "Fine-tune (optional)" expander hides kWh, run time and runs-per-week.</li>
+<li><b>Hero card.</b> The eyebrow says "Start now" if the best window has already begun, else "Best time to start", plus the region. The giant time is the single most important thing on the page. Underneath: <code>day_label</code> ("Tomorrow"), the finish time, and <code>countdown</code> ("in 11h 58m").</li>
+<li><b>Three stat cells.</b> Cost per run (amber), You save (lime), Carbon (mint). "You save" only appears if the saving is at least 0.5p. Missing prices show "Not published yet" instead of a made-up number.</li>
+<li><b>"Right now" strip.</b> Finds the slot we're in, compares its price (or carbon, if you chose Greenest) with all upcoming values using <code>price_level</code>, and shows a coloured dot: lime = cheap, amber = average, coral = pricey, with one line of advice.</li>
+<li><b>"Do it in 10 seconds" card.</b> Plain-English action. Three cases: <i>start now</i> ("just press start"), <i>EV</i> ("schedule charging to start at 02:30 in your car or charger app"), otherwise "set the delay start to about N h", where <code>N = max(1, round(hours until start))</code>.</li>
+<li><b>Two buttons.</b> <b>✅ I've set it</b> is the main (primary) button: it updates the session tally and celebrates. <b>🔔 Remind me</b> is a download button that serves the <code>.ics</code> calendar file (see <a href="#reminder">reminder.py</a>). It uses <code>on_click="ignore"</code> so downloading doesn't re-run the whole script.</li>
+<li><b>Yearly impact card.</b> Today's saving × runs per week × 52. Money: <code>saved_pence × runs × 52 / 100</code> pounds. Carbon: <code>saved_grams × runs × 52 / 1000</code> kg. It only appears if there <i>is</i> a saving, and has a small print line: "Estimate… real savings vary day to day".</li>
+<li><b>Timeline.</b> Tabs for Price and Carbon bar charts with the best window highlighted and a dashed "now" line (see <a href="#uichart">the chart section</a>).</li>
+<li><b>Other good start times.</b> The plan's non-overlapping alternatives, as little "chips". Then a "Make it a habit" card and the honesty caption.</li>
+</ol>
+
+<h3>The celebration logic</h3>
+<pre><code><span class="k">if</span> done:
+    st.session_state["shifts"] = st.session_state.get("shifts", 0) + 1
+    st.session_state["pence"]  = st.session_state.get("pence", 0)  + (saved_pence or 0)
+    st.session_state["grams"]  = st.session_state.get("grams", 0)  + (saved_grams or 0)
+    st.toast("Nice one! You just made your home a bit cheaper and greener.", icon="⚡")
+    <span class="k">if</span> st.session_state["shifts"] == 1:
+        st.balloons()          <span class="c"># only the first time, so it stays special</span></code></pre>
+<p><code>.get("shifts", 0)</code> returns 0 the first time, before the key exists. <code>(saved_pence or 0)</code> turns <code>None</code> into 0 so the addition can't crash. The tally line ("⚡ This visit: 2 runs shifted · about 34p saved · 180 g CO₂ avoided") appears whenever <code>shifts</code> is non-zero.</p>
+
+<div class="warn"><b>What the tally is, and isn't</b>It lives in <i>session state</i>, so it resets when the tab closes, and it records what the app <i>estimated</i> you saved when you pressed the button, not what your meter measured. That's why the real "users saved £X/month" evidence on the roadmap needs actual users and feedback.</div>
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(11)</span></summary><ul><li><b>st.pills</b>: A row of tappable options (a single choice). Used for the appliance picker. <a class="src" href="https://docs.streamlit.io/develop/api-reference/widgets/st.pills" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.segmented_control</b>: A connected button group for choosing one option. Used for Cheapest / Greenest / Balanced. <a class="src" href="https://docs.streamlit.io/develop/api-reference/widgets/st.segmented_control" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.columns</b>: Splits the page into side-by-side columns. <code>[2, 3]</code> makes the second 50% wider than the first. <a class="src" href="https://docs.streamlit.io/develop/api-reference/layout/st.columns" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.expander</b>: A collapsible section, used for the optional "Fine-tune" settings. <a class="src" href="https://docs.streamlit.io/develop/api-reference/layout/st.expander" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.text_input / st.number_input</b>: A text box and a number box (with minimum, maximum and step). <a class="src" href="https://docs.streamlit.io/develop/api-reference/widgets/st.number_input" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.empty (placeholder)</b>: Reserves a spot on the page you can fill in later. The top bar is reserved first and filled once the data arrives. <a class="src" href="https://docs.streamlit.io/develop/api-reference/layout/st.empty" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.button</b>: A button that is True for the one rerun after it's clicked. <code>type="primary"</code> makes it stand out. <a class="src" href="https://docs.streamlit.io/develop/api-reference/widgets/st.button" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.download_button</b>: Lets the user download a file generated by your code. Here, the calendar reminder. <a class="src" href="https://docs.streamlit.io/develop/api-reference/widgets/st.download_button" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.toast and st.balloons</b>: A small pop-up message, and a burst of balloons. Used as instant celebration. <a class="src" href="https://docs.streamlit.io/develop/api-reference/status/st.toast" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.tabs</b>: Tab headers that switch between panels (Price / Carbon). <a class="src" href="https://docs.streamlit.io/develop/api-reference/layout/st.tabs" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>st.markdown with unsafe_allow_html</b>: Lets you put your own HTML in the page. The name says "unsafe" because untrusted text must be escaped first. <a class="src" href="https://docs.streamlit.io/develop/api-reference/text/st.markdown" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li></ul></details>
+</section>
+
+<!-- ===================================================== -->
+<section id="uistyle">
+<h2>14. Styling the UI: CSS inside Streamlit <span class="pill">new UI</span></h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener"><code>app.py</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/.streamlit/config.toml" target="_blank" rel="noopener"><code>.streamlit/config.toml</code></a></p>
+<p>Streamlit's built-in widgets look fine but plain. To get the dark "energy" look, <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a> injects a block of <b>CSS</b> and builds the custom parts (hero card, stat cells, "right now" strip) from small pieces of <b>HTML</b>.</p>
+
+<h3>Three layers of styling</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Layer</th><th>Where</th><th>What it controls</th></tr>
+<tr><td>Theme</td><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/.streamlit/config.toml" target="_blank" rel="noopener" title="Open .streamlit/config.toml on GitHub"><code>.streamlit/config.toml</code></a></td><td>Streamlit's own colours: dark base, lime primary <code>#C8FF3D</code>, background <code>#070B14</code>, text <code>#E8EEF7</code>. Also <code>headless = true</code> and <code>gatherUsageStats = false</code> (no usage tracking).</td></tr>
+<tr><td>Custom CSS</td><td>the <code>CSS</code> string in <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a></td><td>The background glow and grid, fonts, hero card, cells, strips, buttons, chips.</td></tr>
+<tr><td>Chart colours</td><td>Altair settings</td><td>Bars, axes and grid lines (see the chart section).</td></tr>
+</table></div>
+
+<h3>The palette</h3>
+<p>
+<span class="sw" style="background:#C8FF3D;color:#0A0F1A">VOLT #C8FF3D</span>
+<span class="sw" style="background:#FFB547;color:#0A0F1A">AMBER #FFB547</span>
+<span class="sw" style="background:#3DDC97;color:#0A0F1A">MINT #3DDC97</span>
+<span class="sw" style="background:#FF6B6B;color:#0A0F1A">CORAL #FF6B6B</span>
+<span class="sw" style="background:#070B14;color:#C8FF3D;border:1px solid #2b3533">NIGHT #070B14</span>
+<span class="sw" style="background:#8A97AD;color:#0A0F1A">MUTED #8A97AD</span></p>
+<p>Colours carry meaning: <b>lime</b> = go / cheap / saved, <b>amber</b> = price, <b>mint</b> = carbon (green), <b>coral</b> = expensive. The same constants (<code>VOLT</code>, <code>AMBER</code>…) are used in both Python and CSS variables so the chart and the cards match.</p>
+
+<h3>Tricks in the CSS worth knowing</h3>
+<ul>
+<li><b>Layered background.</b> <code>.stApp</code> stacks two <code>radial-gradient</code> glows and two faint <code>linear-gradient</code> line patterns (a 48 px grid) over the base colour <code>#070B14</code>.</li>
+<li><b>Custom properties.</b> <code>:root { --volt:#C8FF3D; … }</code> defines colours once. Rules use <code>var(--volt)</code>.</li>
+<li><b>Fluid headline.</b> <code>font-size: clamp(4rem, 17vw, 7rem)</code> makes the big time scale with the screen, never too small or too large.</li>
+<li><b>Neon glow.</b> A bright <code>text-shadow</code> on the big time and the logo, and <code>box-shadow</code> on the hero and primary button.</li>
+<li><b>Pulsing live dot.</b> A <code>@keyframes pulse</code> animation expands and fades a ring around the dot every 2 seconds.</li>
+<li><b>Responsive grids.</b> <code>grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))</code> puts the stat cells in a row on a laptop and stacks them on a phone, with no media queries needed.</li>
+<li><b>Faint "glass" cards.</b> <code>background: rgba(255,255,255,.045)</code> with a <code>1px</code> border of <code>rgba(255,255,255,.09)</code> gives a subtle raised look.</li>
+<li><b>Fonts.</b> <code>@import</code> loads Space Grotesk (text) and JetBrains Mono (numbers) from Google Fonts. If they can't load (offline), the browser falls back to <code>system-ui</code>. <b>Note:</b> this is the one place the page loads something from another website.</li>
+<li><b>Icon-font fix.</b> <code>[data-testid="stIconMaterial"] { font-family:'Material Symbols Rounded' !important; }</code>. The page-wide font rule would otherwise also apply to Streamlit's icons, which are drawn using a special icon font, and turn them into text.</li>
+<li><b>Hide Streamlit chrome.</b> The menu, footer, toolbar and decoration are set to <code>display:none</code> for a cleaner, app-like look.</li>
+<li><b>Readable buttons.</b> Primary buttons are bright lime, so their text is forced dark (<code>#0A0F1A</code>) for contrast.</li>
+</ul>
+
+<div class="warn"><b>Fragile on purpose-built selectors</b>Rules like <code>[data-testid="stBaseButton-primary"]</code> target Streamlit's <i>internal</i> names, which could change in a future Streamlit release. If the look breaks after an upgrade, check those selectors first.</div>
+
+<h3>Putting HTML on the page safely</h3>
+<pre><code><span class="k">def</span> html(markup: str) -> None:
+    flat = "\n".join(line.strip() for line in markup.splitlines() if line.strip())
+    st.markdown(flat, unsafe_allow_html=True)</code></pre>
+<p><b>Why strip lines?</b> Markdown treats an indented line as a code block and a blank line as a paragraph break, which would wreck multi-line HTML. The helper removes indentation and blank lines before sending it.</p>
+<p><b>Why <code>escape()</code>?</b> Text that came from outside (like the region name from an API) is passed through <code>html.escape</code> before going into HTML (<code>escape(region)</code>). That turns <code>&lt;script&gt;</code> into harmless visible text, which blocks <b>cross-site scripting</b>. Numbers and times produced by our own formatting are safe, so they aren't escaped.</p>
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(16)</span></summary><ul><li><b>CSS</b>: The language that controls how a web page looks: colours, spacing, fonts, layout. <a class="src" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>CSS selector</b>: The part before <code>{ }</code> that says which elements to style, such as <code>.hero</code> (everything with class "hero"). <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>CSS variables (custom properties)</b>: <code>--volt:#C8FF3D</code> defines a colour once; <code>var(--volt)</code> reuses it everywhere. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>rgba() colours</b>: A colour with transparency. <code>rgba(255,255,255,.09)</code> is white at 9% strength, perfect for faint borders. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/rgb" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>Gradients</b>: A smooth blend of colours. The background glow is stacked <code>radial-gradient</code>s. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/radial-gradient" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>CSS Grid and auto-fit</b>: <code>repeat(auto-fit, minmax(150px, 1fr))</code> fits as many equal columns as will fit, and wraps on phones. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>Flexbox</b>: A simple way to lay items out in a row and space them. Used by the top bar. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>clamp()</b>: <code>clamp(4rem, 17vw, 7rem)</code> sizes the big time with a minimum, a preferred (screen-relative) size and a maximum. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>@keyframes animation</b>: Describes how something changes over time. The green "live" dot pulses this way. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>box-shadow and text-shadow</b>: A soft shadow behind a box or text. A bright shadow makes the neon glow. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>border-radius</b>: Rounds the corners of a box. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/border-radius" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>@import and web fonts</b>: Loads fonts from Google Fonts. It needs internet; if it fails the browser uses <code>system-ui</code>. <a class="src" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@import" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>Streamlit theming</b>: A <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/.streamlit/config.toml" target="_blank" rel="noopener" title="Open .streamlit/config.toml on GitHub"><code>.streamlit/config.toml</code></a> file sets Streamlit's own colours and fonts. <a class="src" href="https://docs.streamlit.io/develop/concepts/configuration/theming" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>XSS and escaping</b>: If you put untrusted text into HTML, attackers can inject code. <code>html.escape()</code> turns <code>&lt;</code> into harmless text. <a class="src" href="https://owasp.org/www-community/attacks/xss/" target="_blank" rel="noopener">Source: OWASP ↗</a></li><li><b>html.escape</b>: Python's function to make text safe to place inside HTML. <a class="src" href="https://docs.python.org/3/library/html.html#html.escape" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>Colour contrast</b>: Text must stand out from its background to be readable. That's why buttons on the bright lime colour get dark text. <a class="src" href="https://www.w3.org/TR/WCAG21/#contrast-minimum" target="_blank" rel="noopener">Source: W3C WCAG 2.1 ↗</a></li></ul></details>
+</section>
+
+<!-- ===================================================== -->
+<section id="uimemory">
+<h2>15. Remembering things: URL, session, cache <span class="pill">new UI</span></h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener"><code>app.py</code></a></p>
+<p>Because Streamlit re-runs the script on every interaction, "memory" has to be stored somewhere deliberately. The UI uses three different places, each for a different lifetime.</p>
+
+<div class="tbl-wrap"><table>
+<tr><th>Where</th><th>Lives for</th><th>Used for</th></tr>
+<tr><td><b>URL query parameters</b><br><code>?pc=SW1A+1AA&amp;a=ev</code></td><td>As long as the bookmark exists</td><td>Remember postcode and appliance between visits.</td></tr>
+<tr><td><b>Session state</b><br><code>st.session_state</code></td><td>One browser tab, until it's closed</td><td>The "this visit" tally (runs shifted, pence saved, grams avoided).</td></tr>
+<tr><td><b>Cache</b><br><code>@st.cache_data(ttl=900)</code></td><td>15 minutes, shared by all visitors</td><td>The downloaded prices and carbon forecast.</td></tr>
+</table></div>
+
+<h3>The URL trick (Ability)</h3>
+<pre><code>params = st.query_params
+saved_appliance = params.get("a") <span class="k">if</span> params.get("a") <span class="k">in</span> APPLIANCES <span class="k">else</span> "washing-machine"
+...
+postcode_in = col_pc.text_input("Postcode", params.get("pc", "SW1A 1AA"), ...)
+...
+params["pc"], params["a"] = postcode, appliance_key    <span class="c"># after a successful load</span></code></pre>
+<ul>
+<li><b>Reading:</b> <code>params</code> behaves like a dictionary. The appliance is only accepted if it's a real key in <code>APPLIANCES</code>, so a hand-edited URL like <code>?a=toaster</code> can't break anything. The postcode defaults to <code>SW1A 1AA</code>.</li>
+<li><b>Writing:</b> only <i>after</i> the data loaded successfully, so a mistyped postcode is not saved into the bookmark. Streamlit updates the browser's address bar.</li>
+<li><b>Result:</b> bookmark the page once and next time it opens already set to your postcode and appliance, the "Ability" part of Fogg's model.</li>
+</ul>
+
+<h3>Widget keys</h3>
+<p>The "Fine-tune" number boxes have keys like <code>kwh-ev</code> and <code>hours-ev</code>. Because the key includes the appliance, switching appliance creates <i>new</i> widgets with that appliance's presets as defaults, instead of keeping a washing-machine's numbers on a car.</p>
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(6)</span></summary><ul><li><b>Query parameters in the URL</b>: Text after <code>?</code> in the address, like <code>?pc=SW1A+1AA&amp;a=ev</code>. Bookmark it and the page reopens set up for you. <a class="src" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL" target="_blank" rel="noopener">Source: MDN Web Docs ↗</a></li><li><b>st.query_params</b>: Streamlit's way to read and write those URL parameters from Python, like a dictionary. <a class="src" href="https://docs.streamlit.io/develop/api-reference/caching-and-state/st.query_params" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>Session state</b>: A dictionary Streamlit keeps for one visitor's browser session, so values survive reruns. Used for the "this visit" tally. <a class="src" href="https://docs.streamlit.io/develop/concepts/architecture/session-state" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>Session</b>: One visitor's continuous use of an app. Close the tab and it's gone. <a class="src" href="https://en.wikipedia.org/wiki/Session_(computer_science)" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Cache</b>: A saved copy of an earlier result, reused to save time. <a class="src" href="https://en.wikipedia.org/wiki/Cache_(computing)" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Widget key</b>: A unique name for a widget. Putting the appliance in the key (<code>kwh-ev</code>) resets the number when you switch appliance. <a class="src" href="https://docs.streamlit.io/get-started/fundamentals/main-concepts" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li></ul></details>
+</section>
+
+<!-- ===================================================== -->
+<section id="uichart">
+<h2>16. The timeline chart <span class="pill">new UI</span></h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener"><code>app.py</code></a></p>
+<p>The old line charts became <b>bar charts</b>: one bar per half hour, which matches the data. The best window is bright lime, everything else is dimmed, and a dashed line shows "now".</p>
+
+<h3>Three layers stacked together</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Layer</th><th>Altair mark</th><th>What it draws</th></tr>
+<tr><td><code>band</code></td><td><code>mark_rect(opacity=0.16)</code> with only x and x2</td><td>A faint lime strip spanning the whole chart height behind the best window.</td></tr>
+<tr><td><code>chart</code></td><td><code>mark_rect</code> with x, x2, y, y2</td><td>One rectangle per slot. <code>y2="zero"</code> means each bar is drawn from 0 up to the value, or <i>down</i> for a negative price.</td></tr>
+<tr><td><code>now_line</code></td><td><code>mark_rule(strokeDash=[4,4])</code></td><td>A dashed white vertical line at the current time.</td></tr>
+</table></div>
+<p><code>band + chart + now_line</code> layers them on shared axes.</p>
+
+<h3>Details</h3>
+<ul>
+<li><b>Colour by tag.</b> Each row has <code>tag = "Recommended"</code> if it's inside the best window, else <code>"Other"</code>. A colour scale maps <code>Recommended → lime</code> and <code>Other → dim brown (price) / dim green (carbon)</code>. The legend is hidden because the caption explains it.</li>
+<li><b>Gaps between bars.</b> The bar outline is drawn in the background colour (<code>stroke="#070B14"</code>), which looks like a thin gap.</li>
+<li><b>Only the future.</b> <code>upcoming</code> keeps slots whose end is after <code>now</code>, so past slots don't clutter the chart.</li>
+<li><b>Tooltips.</b> Hovering shows "From Wed 02:30", the value, and whether it's recommended.</li>
+<li><b>Transparent and themed.</b> <code>background="transparent"</code>, axes and grid use faint white, and <code>theme=None</code> in <code>st.altair_chart</code> stops Streamlit overriding the colours.</li>
+<li><b>Two tabs.</b> The same <code>bars()</code> function is called once for <code>"price"</code> and once for <code>"carbon"</code>.</li>
+<li><b>UK time on the axis.</b> <code>uk_iso()</code> converts each timestamp to UK local time first, so labels match the wall clock.</li>
+</ul>
+
+<div class="warn"><b>Still true: no DataFrames</b>The chart data is a plain list of dictionaries passed with <code>alt.Data(values=rows)</code>. Passing a DataFrame makes Altair load <code>pyarrow</code>, which failed on Windows with a too-long path.</div>
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(9)</span></summary><ul><li><b>Altair</b>: A Python library for charts. You describe <i>what</i> the data means (this field is time, that is a number) and it draws the chart. <a class="src" href="https://altair-viz.github.io/" target="_blank" rel="noopener">Source: Altair docs ↗</a></li><li><b>Vega-Lite</b>: The chart language Altair writes for you behind the scenes. <a class="src" href="https://vega.github.io/vega-lite/" target="_blank" rel="noopener">Source: Vega-Lite docs ↗</a></li><li><b>Encoding</b>: Linking a data field to something visible: x position, y position, colour. <a class="src" href="https://altair-viz.github.io/user_guide/encodings/index.html" target="_blank" rel="noopener">Source: Altair docs ↗</a></li><li><b>mark_rect</b>: Draws rectangles. Giving it x, x2, y and y2 draws one bar per half-hour slot. <a class="src" href="https://altair-viz.github.io/user_guide/marks/rect.html" target="_blank" rel="noopener">Source: Altair docs ↗</a></li><li><b>mark_rule</b>: Draws a line across the chart. Here, the dashed "now" line. <a class="src" href="https://altair-viz.github.io/user_guide/marks/rule.html" target="_blank" rel="noopener">Source: Altair docs ↗</a></li><li><b>Layered charts</b>: <code>band + chart + now_line</code> stacks several charts on the same axes. <a class="src" href="https://altair-viz.github.io/user_guide/compound_charts.html" target="_blank" rel="noopener">Source: Altair docs ↗</a></li><li><b>st.altair_chart</b>: Shows an Altair chart in Streamlit. <code>theme=None</code> stops Streamlit overriding our colours. <a class="src" href="https://docs.streamlit.io/develop/api-reference/charts/st.altair_chart" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li><li><b>Apache Arrow (pyarrow)</b>: A data library that pandas DataFrames can pull in. It failed to load on Windows because of a long file path, so we avoid DataFrames. <a class="src" href="https://arrow.apache.org/docs/python/" target="_blank" rel="noopener">Source: Apache Arrow docs ↗</a></li><li><b>Windows 260-character path limit</b>: Classic Windows can't open file paths longer than this, which broke loading pyarrow. <a class="src" href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation" target="_blank" rel="noopener">Source: Microsoft Learn ↗</a></li></ul></details>
+</section>
+
+<!-- ===================================================== -->
+<section id="helpers">
+<h2>17. New planner helpers (for the UI) <span class="pill">new UI</span></h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener"><code>offpeak/planner.py</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_ui_helpers.py" target="_blank" rel="noopener"><code>tests/test_ui_helpers.py</code></a></p>
+<p>The new screen needs a few small facts: "is it today or tomorrow?", "how long until it starts?", "is right now cheap?". They were added to <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open planner.py on GitHub"><code>planner.py</code></a> as <b>pure functions</b> (no network, no Streamlit) so they can be tested without a browser. That's the project rule: logic lives in <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open planner.py on GitHub"><code>planner.py</code></a>, display lives in <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a>.</p>
+
+<h3><code>day_label(dt, now)</code></h3>
+<pre><code><span class="k">def</span> day_label(dt, now):
+    days = (dt.astimezone(UK).date() - now.astimezone(UK).date()).days
+    <span class="k">if</span> days == 0: <span class="k">return</span> "Today"
+    <span class="k">if</span> days == 1: <span class="k">return</span> "Tomorrow"
+    <span class="k">return</span> dt.astimezone(UK).strftime("%A")      <span class="c"># e.g. "Sunday"</span></code></pre>
+<p>It compares <b>UK calendar dates</b>, not UTC dates. 23:30 UTC on 30 June is 00:30 BST on 1 July, which a person in the UK calls "tomorrow". A test covers exactly this.</p>
+
+<h3><code>countdown(start, now)</code></h3>
+<pre><code>minutes = round((start - now).total_seconds() / 60)
+<span class="k">if</span> minutes &lt;= 0: <span class="k">return</span> "now"
+hours, mins = divmod(minutes, 60)
+<span class="c"># 25 → "in 25m", 60 → "in 1h", 200 → "in 3h 20m"</span></code></pre>
+
+<h3><code>price_level(value, upcoming)</code></h3>
+<p>Decides "cheap", "average" or "pricey" for the current slot by asking: <i>what share of the upcoming values are lower than this one?</i></p>
+<div class="tbl-wrap"><table>
+<tr><th>Share of upcoming values lower than now</th><th>Answer</th></tr>
+<tr><td>Less than ⅓</td><td><span class="pill">cheap</span> (it's in the bottom third)</td></tr>
+<tr><td>⅓ up to ⅔</td><td>average</td></tr>
+<tr><td>⅔ or more</td><td><span class="pill warn">pricey</span> (it's in the top third)</td></tr>
+</table></div>
+<ul>
+<li>It returns <b>"average"</b> if there are fewer than 3 values, or they're all identical, because there's nothing meaningful to compare.</li>
+<li>It works with negative prices, and for carbon too (the same function is called with carbon values when you choose "Greenest").</li>
+<li>It's <i>relative</i>: "pricey" means "pricey compared with the next 48 hours", not "above some fixed number of pence".</li>
+</ul>
+
+<h3>Try it</h3>
+<div class="demo">
+  <div class="controls">
+    <label>"Right now" price (p/kWh): <b id="h-pv">15</b>
+      <input type="range" id="h-price" min="-5" max="30" step="1" value="15"></label>
+    <label>Minutes until the best slot: <b id="h-mv">200</b>
+      <input type="range" id="h-min" min="-10" max="720" step="5" value="200"></label>
+  </div>
+  <div class="legend">The "upcoming" prices used for comparison are the 16 sample prices from the algorithm demo above.</div>
+  <div class="result" id="h-out"></div>
+</div>
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(5)</span></summary><ul><li><b>Terciles (thirds)</b>: Cutting a list into three equal groups: lowest, middle, highest. <code>price_level</code> uses this to say cheap / average / pricey. <a class="src" href="https://en.wikipedia.org/wiki/Quantile" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>divmod()</b>: Gives quotient and remainder together: <code>divmod(200, 60)</code> → <code>(3, 20)</code>, i.e. 3 h 20 m. <a class="src" href="https://docs.python.org/3/library/functions.html#divmod" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>Summing booleans</b>: <code>True</code> counts as 1 and <code>False</code> as 0, so <code>sum(v &lt; value for v in …)</code> counts how many values are lower. <a class="src" href="https://docs.python.org/3/library/stdtypes.html#boolean-type-bool" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>date and strftime</b>: <code>.date()</code> drops the time-of-day. <code>strftime("%A")</code> formats a date as a weekday name. <a class="src" href="https://docs.python.org/3/library/datetime.html#strftime-and-strptime-behavior" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>Timezone-aware comparison</b>: <code>day_label</code> compares <i>UK</i> dates, not UTC ones, so 00:30 BST counts as "Tomorrow". <a class="src" href="https://docs.python.org/3/library/zoneinfo.html" target="_blank" rel="noopener">Source: Python docs ↗</a></li></ul></details>
+</section>
+
+<!-- ===================================================== -->
+<section id="reminder">
+<h2>18. reminder.py: calendar reminders (.ics) <span class="pill">new UI</span></h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/reminder.py" target="_blank" rel="noopener"><code>offpeak/reminder.py</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_ui_helpers.py" target="_blank" rel="noopener"><code>tests/test_ui_helpers.py</code></a></p>
+<p>The "🔔 Remind me" button gives the user a small file named <code>offpeak-reminder.ics</code>. Opening it adds an event to Google Calendar, Apple Calendar or Outlook, with an alert 10 minutes before the best start time. That's the <b>Prompt</b> in Fogg's model: it taps you on the shoulder at the right moment.</p>
+<p>Like the planner, <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/reminder.py" target="_blank" rel="noopener" title="Open reminder.py on GitHub"><code>reminder.py</code></a> is <b>pure logic with no network</b>. It builds a string of text, and Streamlit offers that string as a download.</p>
+
+<h3>What an .ics file looks like</h3>
+<pre><code>BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Offpeak//EN
+BEGIN:VEVENT
+UID:20260116T023000Z@offpeak
+DTSTAMP:20260115T200000Z
+DTSTART:20260116T023000Z
+DTEND:20260116T043000Z
+SUMMARY:Start the washing machine
+DESCRIPTION:Best time found by Offpeak. 0.9 kWh\, about 4p.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Start the washing machine
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR</code></pre>
+
+<div class="tbl-wrap"><table>
+<tr><th>Line</th><th>Meaning</th></tr>
+<tr><td><code>BEGIN:VCALENDAR … END:VCALENDAR</code></td><td>Wraps the whole file.</td></tr>
+<tr><td><code>VERSION:2.0</code>, <code>PRODID</code></td><td>Format version, and who made the file.</td></tr>
+<tr><td><code>VEVENT</code></td><td>One event.</td></tr>
+<tr><td><code>UID</code></td><td>Unique ID: the start time + <code>@offpeak</code>. Importing the same event twice updates rather than duplicates.</td></tr>
+<tr><td><code>DTSTAMP</code></td><td>When the file was created (the <code>now</code> argument).</td></tr>
+<tr><td><code>DTSTART</code> / <code>DTEND</code></td><td>Start and end, in UTC (the trailing <code>Z</code>). Your calendar converts to local time.</td></tr>
+<tr><td><code>SUMMARY</code> / <code>DESCRIPTION</code></td><td>Title and details.</td></tr>
+<tr><td><code>VALARM</code> + <code>TRIGGER:-PT10M</code></td><td>An on-screen alert. <code>-PT10M</code> = "minus (before), period of time, 10 minutes".</td></tr>
+</table></div>
+
+<h3>The three small helpers</h3>
+<ul>
+<li><code>_utc(dt)</code>: converts any aware datetime to the compact UTC format <code>20260116T023000Z</code>.</li>
+<li><code>_escape(text)</code>: puts a backslash before <code>\</code>, <code>;</code>, <code>,</code> and newlines, because those characters have special meaning in the format. (Order matters: backslashes are escaped <i>first</i>, otherwise the later backslashes would be doubled.)</li>
+<li><code>make_ics(start, end, title, description, now, lead_minutes=10)</code>: builds the list of lines and joins them with <code>"\r\n"</code>. The format <i>requires</i> Windows-style line endings (CRLF).</li>
+</ul>
+
+<h3>Safety checks and tests</h3>
+<ul>
+<li>If any datetime is naive (no time zone), <code>make_ics</code> raises <code>ValueError</code>. Without a zone, "02:30" could mean different moments.</li>
+<li>Four tests: valid structure and CRLF-only line endings, the alarm uses <code>lead_minutes</code>, special characters are escaped, UK (BST) times convert to the right UTC, and naive datetimes are rejected.</li>
+<li>In <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a>, the description line says "<i>… about 4p</i>" or "price not published yet", the same honesty as the rest of the app.</li>
+</ul>
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(8)</span></summary><ul><li><b>iCalendar (.ics)</b>: A plain-text file format every calendar app understands (Google, Apple, Outlook). Open the file and the event is added. <a class="src" href="https://datatracker.ietf.org/doc/html/rfc5545" target="_blank" rel="noopener">Source: RFC 5545 (the official standard) ↗</a></li><li><b>iCalendar for beginners</b>: A readable overview of the format and its history. <a class="src" href="https://en.wikipedia.org/wiki/ICalendar" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>VEVENT</b>: The block that describes one event: start, end, title, description. <a class="src" href="https://datatracker.ietf.org/doc/html/rfc5545#section-3.6.1" target="_blank" rel="noopener">Source: RFC 5545 §3.6.1 ↗</a></li><li><b>VALARM and TRIGGER</b>: The block that adds an alert. <code>TRIGGER:-PT10M</code> means "10 minutes before the start". <a class="src" href="https://datatracker.ietf.org/doc/html/rfc5545#section-3.6.6" target="_blank" rel="noopener">Source: RFC 5545 §3.6.6 ↗</a></li><li><b>UTC time with Z</b>: <code>20260116T023000Z</code>: the trailing <code>Z</code> means the time is in UTC, so there's no daylight-saving confusion. <a class="src" href="https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.5" target="_blank" rel="noopener">Source: RFC 5545 §3.3.5 ↗</a></li><li><b>Escaping text</b>: Commas, semicolons and newlines have special meaning in .ics files, so they get a backslash in front. <a class="src" href="https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.11" target="_blank" rel="noopener">Source: RFC 5545 §3.3.11 ↗</a></li><li><b>CRLF line endings</b>: Each line must end with two characters (carriage return + line feed), <code>\r\n</code>. Using just <code>\n</code> can break strict calendar apps. <a class="src" href="https://en.wikipedia.org/wiki/Newline" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>UID and DTSTAMP</b>: UID is the event's unique ID (so re-importing doesn't duplicate it). DTSTAMP is when the file was made. <a class="src" href="https://datatracker.ietf.org/doc/html/rfc5545#section-3.8.4.7" target="_blank" rel="noopener">Source: RFC 5545 §3.8.4.7 ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="trace">
-<h2>12. One request, start to end</h2>
+<h2>19. One request, start to end</h2>
 <p>Follow what happens for: <code>python -m offpeak --postcode "sw1a 1aa" --appliance washing-machine --objective price</code></p>
 
 <ol>
-<li><b><code>__main__.py</code></b> calls <code>main()</code>. <code>argparse</code> parses the flags.</li>
+<li><b><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/__main__.py" target="_blank" rel="noopener" title="Open __main__.py on GitHub"><code>__main__.py</code></a></b> calls <code>main()</code>. <code>argparse</code> parses the flags.</li>
 <li><b>Preset</b>: washing machine → 0.9 kWh, 2 hours. No overrides, so the name stays "Washing machine".</li>
 <li><b>Postcode</b>: <code>"sw1a 1aa"</code> → <code>"SW1A 1AA"</code>.</li>
 <li><b><code>fetch_all</code></b>:
@@ -542,18 +941,19 @@ Because the script re-runs on every click, without a cache it would hit both API
 </ol>
 
 <h3>What the web app does differently</h3>
-<p>Same pipeline, but widgets provide the inputs, <code>load()</code> is cached for 15 minutes, and instead of text it renders metrics and charts. The planner code is <b>shared</b>, so the terminal and the web page can never disagree.</p>
+<p>Same pipeline, but widgets provide the inputs (and the postcode and appliance come from the URL if bookmarked), <code>load()</code> is cached for 15 minutes, and instead of text it builds a hero card, a "right now" strip, a calendar reminder and bar charts. The planner code is <b>shared</b>, so the terminal and the web page can never disagree.</p>
 </section>
 
 <!-- ===================================================== -->
 <section id="tests">
-<h2>13. Tests</h2>
-<p><b>22 tests, all passing, none need the internet.</b> Run them with <code>.venv\Scripts\python -m pytest -q</code>.</p>
+<h2>20. Tests</h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_planner.py" target="_blank" rel="noopener"><code>tests/test_planner.py</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_ui_helpers.py" target="_blank" rel="noopener"><code>tests/test_ui_helpers.py</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_notify.py" target="_blank" rel="noopener"><code>tests/test_notify.py</code></a></p>
+<p><b>36 tests, all passing, none need the internet.</b> Run them with <code>.venv\Scripts\python -m pytest -q</code>.</p>
 
 <h3>How tests avoid the network</h3>
 <ul>
-<li><b>Synthetic data</b> (<code>test_planner.py</code>): a helper <code>slots_from([30, 30, 5, 6, 4, 7, 30, 30])</code> builds slots starting at a fixed time. We know exactly what the right answer should be.</li>
-<li><b>A fake <code>requests.post</code></b> (<code>test_notify.py</code>): pytest's <code>monkeypatch</code> temporarily swaps the real function for one that records its arguments and returns a pretend response. Nothing is ever sent.</li>
+<li><b>Synthetic data</b> (<a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_planner.py" target="_blank" rel="noopener" title="Open test_planner.py on GitHub"><code>test_planner.py</code></a>): a helper <code>slots_from([30, 30, 5, 6, 4, 7, 30, 30])</code> builds slots starting at a fixed time. We know exactly what the right answer should be.</li>
+<li><b>A fake <code>requests.post</code></b> (<a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/tests/test_notify.py" target="_blank" rel="noopener" title="Open test_notify.py on GitHub"><code>test_notify.py</code></a>): pytest's <code>monkeypatch</code> temporarily swaps the real function for one that records its arguments and returns a pretend response. Nothing is ever sent.</li>
 </ul>
 
 <h3>What each test proves</h3>
@@ -573,6 +973,10 @@ Because the script re-runs on every click, without a cache it would hit both API
 <tr><td><code>no_plan_when_run_is_too_long</code></td><td>Returns <code>None</code> instead of crashing.</td></tr>
 <tr><td><code>merge_orders_and_combines</code></td><td>Sorted output, <code>None</code> where a source has no value.</td></tr>
 <tr><td><code>postcode_normalising</code> (×3), <code>bad_postcode_rejected</code>, <code>outward_code</code></td><td>Postcode cleaning and validation.</td></tr>
+<tr><td><code>day_label</code> (×2)</td><td>"Today" / "Tomorrow" / weekday name, and it uses the <i>UK</i> date, not the UTC one.</td></tr>
+<tr><td><code>countdown</code> (×5)</td><td>Past and zero → "now"; <code>in 25m</code>, <code>in 1h</code>, <code>in 3h 20m</code>.</td></tr>
+<tr><td><code>price_level</code> (×3)</td><td>Thirds work; negative prices work; too little variety returns "average".</td></tr>
+<tr><td><code>make_ics</code> (×4)</td><td>Valid structure with CRLF endings and a 15-minute alarm; special characters escaped; BST converted to UTC; naive datetimes rejected.</td></tr>
 <tr><td>notify: <code>missing_settings…</code>, <code>sends_text_to_chat</code>, <code>rejected_message_raises</code>, <code>network_error_does_not_leak_token</code></td><td>Clear errors, correct request, and the token never leaks.</td></tr>
 </table></div>
 
@@ -584,20 +988,23 @@ Because the script re-runs on every click, without a cache it would hit both API
 <li><code>pytest.raises(ValueError)</code>: asserts that an error <i>is</i> raised.</li>
 <li><code>@pytest.fixture</code> and <code>monkeypatch</code>: set-up helpers and temporary replacements.</li>
 </ul>
-<p class="note"><b>Project rule</b>Every behaviour change needs a test, and <code>planner.py</code> must stay free of network calls so this stays easy.</p>
+<p class="note"><b>Project rule</b>Every behaviour change needs a test, and <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open planner.py on GitHub"><code>planner.py</code></a> must stay free of network calls so this stays easy.</p>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(10)</span></summary><ul><li><b>pytest</b>: The test runner. It finds functions named <code>test_…</code>, runs them and reports which fail. <a class="src" href="https://docs.pytest.org/en/stable/" target="_blank" rel="noopener">Source: pytest docs ↗</a></li><li><b>assert</b>: A check that must be true. If it isn't, the test fails. <a class="src" href="https://docs.pytest.org/en/stable/how-to/assert.html" target="_blank" rel="noopener">Source: pytest docs ↗</a></li><li><b>pytest.approx</b>: Compares decimal numbers with a tiny tolerance, because computers store decimals slightly inexactly. <a class="src" href="https://docs.pytest.org/en/stable/reference/reference.html" target="_blank" rel="noopener">Source: pytest docs ↗</a></li><li><b>Floating-point rounding</b>: Why <code>0.1 + 0.2</code> is not exactly <code>0.3</code> in most programming languages. <a class="src" href="https://docs.python.org/3/tutorial/floatingpoint.html" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>parametrize</b>: Runs one test several times with different inputs. <a class="src" href="https://docs.pytest.org/en/stable/how-to/parametrize.html" target="_blank" rel="noopener">Source: pytest docs ↗</a></li><li><b>pytest.raises</b>: Checks that a certain error <i>is</i> raised. <a class="src" href="https://docs.pytest.org/en/stable/how-to/assert.html" target="_blank" rel="noopener">Source: pytest docs ↗</a></li><li><b>Fixture</b>: Reusable set-up for tests, such as pre-setting environment variables. <a class="src" href="https://docs.pytest.org/en/stable/how-to/fixtures.html" target="_blank" rel="noopener">Source: pytest docs ↗</a></li><li><b>monkeypatch</b>: Temporarily replaces something (like <code>requests.post</code>) during one test, then puts it back. <a class="src" href="https://docs.pytest.org/en/stable/how-to/monkeypatch.html" target="_blank" rel="noopener">Source: pytest docs ↗</a></li><li><b>Fake / mock object</b>: A stand-in for a real thing so a test doesn't touch the network. <a class="src" href="https://en.wikipedia.org/wiki/Mock_object" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Synthetic data</b>: Made-up inputs where you already know the right answer, such as <code>[30, 30, 5, 6, 4, 7, 30, 30]</code>. <a class="src" href="https://en.wikipedia.org/wiki/Unit_testing" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="automation">
-<h2>14. GitHub Actions: automation</h2>
-<p><b>GitHub Actions</b> runs your code on GitHub's servers when something happens. The instructions are YAML files in <code>.github/workflows/</code>.</p>
+<h2>21. GitHub Actions: automation</h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/.github/workflows/tests.yml" target="_blank" rel="noopener"><code>.github/workflows/tests.yml</code></a> · <a href="https://github.com/Bhagy3sh/offpeak/blob/main/.github/workflows/daily-telegram.yml" target="_blank" rel="noopener"><code>.github/workflows/daily-telegram.yml</code></a></p>
+<p><b>GitHub Actions</b> runs your code on GitHub's servers when something happens. The instructions are YAML files in <a class="gh" href="https://github.com/Bhagy3sh/offpeak/tree/main/.github/workflows" target="_blank" rel="noopener" title="Open .github/workflows/ on GitHub"><code>.github/workflows/</code></a>.</p>
 
 <div class="grid2">
-<div class="card"><b><code>tests.yml</code>: "Tests"</b>
+<div class="card"><b><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/.github/workflows/tests.yml" target="_blank" rel="noopener" title="Open tests.yml on GitHub"><code>tests.yml</code></a>: "Tests"</b>
 <ul><li><b>When:</b> every push and pull request</li>
 <li><b>Steps:</b> check out code → install Python 3.13 → <code>pip install -r requirements.txt</code> → <code>python -m pytest -q</code></li>
 <li><b>Why:</b> a green tick proves the tests pass on a clean machine, not just yours</li></ul></div>
-<div class="card"><b><code>daily-telegram.yml</code>: "Daily Telegram"</b>
+<div class="card"><b><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/.github/workflows/daily-telegram.yml" target="_blank" rel="noopener" title="Open daily-telegram.yml on GitHub"><code>daily-telegram.yml</code></a>: "Daily Telegram"</b>
 <ul><li><b>When:</b> cron <code>0 17 * * *</code> (17:00 UTC daily) plus a manual "Run workflow" button</li>
 <li><b>Why 17:00 UTC:</b> that is 6pm in summer and 5pm in winter, after Octopus publishes tomorrow's prices</li>
 <li><b>Steps:</b> same set-up, then run the CLI with <code>--telegram</code></li></ul></div>
@@ -613,11 +1020,13 @@ Because the script re-runs on every click, without a cache it would hit both API
 </table></div>
 <p>They are set under <b>Settings → Secrets and variables → Actions</b> in the repository, then read in the workflow as <code>${{ secrets.NAME }}</code> / <code>${{ vars.NAME }}</code> and passed to the program as environment variables. <code>PYTHONIOENCODING: utf-8</code> stops Unicode symbols (like "·" and "£") crashing the output.</p>
 <div class="warn"><b>Status</b>Both workflows are written but have <b>not yet been run on GitHub</b>, because the project has not been pushed yet.</div>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(8)</span></summary><ul><li><b>GitHub Actions</b>: GitHub's built-in robot that runs your commands on its servers when something happens. <a class="src" href="https://docs.github.com/en/actions/get-started/understand-github-actions" target="_blank" rel="noopener">Source: GitHub docs ↗</a></li><li><b>Workflow (YAML)</b>: The instructions file in <a class="gh" href="https://github.com/Bhagy3sh/offpeak/tree/main/.github/workflows" target="_blank" rel="noopener" title="Open .github/workflows/ on GitHub"><code>.github/workflows/</code></a>. YAML is a simple, indentation-based format. <a class="src" href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener">Source: GitHub docs ↗</a></li><li><b>YAML</b>: A human-friendly text format for settings, where indentation shows structure. <a class="src" href="https://en.wikipedia.org/wiki/YAML" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Continuous integration (CI)</b>: Automatically running tests on every change, so breakages are found immediately. <a class="src" href="https://docs.github.com/en/actions/get-started/continuous-integration" target="_blank" rel="noopener">Source: GitHub docs ↗</a></li><li><b>schedule and cron</b>: Run on a timetable. <code>0 17 * * *</code> means minute 0 of hour 17, every day. <a class="src" href="https://en.wikipedia.org/wiki/Cron" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Triggering a workflow</b>: Choosing what starts it: a push, a schedule, or a manual button (<code>workflow_dispatch</code>). <a class="src" href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow" target="_blank" rel="noopener">Source: GitHub docs ↗</a></li><li><b>Secrets</b>: Encrypted values (like the Telegram token) that a workflow can use but nobody can read back. <a class="src" href="https://docs.github.com/en/actions/concepts/security/secrets" target="_blank" rel="noopener">Source: GitHub docs ↗</a></li><li><b>Variables</b>: Non-secret settings stored in the repository, such as the postcode. <a class="src" href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables" target="_blank" rel="noopener">Source: GitHub docs ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="python">
-<h2>15. Python features used (and where)</h2>
+<h2>22. Python features used (and where)</h2>
 <p>If you know basic Python, these are the "next level" ideas this project uses. Each is small, and each shows up in a real place.</p>
 
 <div class="tbl-wrap"><table>
@@ -625,7 +1034,7 @@ Because the script re-runs on every click, without a cache it would hit both API
 <tr><td><b>Dataclasses</b></td><td>A class that is mostly data. Python writes <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> for you.</td><td><code>Slot</code>, <code>Window</code>, <code>Plan</code>, <code>Appliance</code></td></tr>
 <tr><td><b><code>frozen=True</code></b></td><td>Instances cannot be changed after creation.</td><td>All the dataclasses</td></tr>
 <tr><td><b>Type hints</b></td><td>Labels like <code>price: float | None</code>. Not enforced at runtime; they document intent and help editors.</td><td>Everywhere</td></tr>
-<tr><td><b><code>from __future__ import annotations</code></b></td><td>Lets newer hint syntax (<code>X | None</code>) work on older Pythons.</td><td>Top of <code>planner.py</code>, <code>sources.py</code>, <code>cli.py</code></td></tr>
+<tr><td><b><code>from __future__ import annotations</code></b></td><td>Lets newer hint syntax (<code>X | None</code>) work on older Pythons.</td><td>Top of <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open planner.py on GitHub"><code>planner.py</code></a>, <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/sources.py" target="_blank" rel="noopener" title="Open sources.py on GitHub"><code>sources.py</code></a>, <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/cli.py" target="_blank" rel="noopener" title="Open cli.py on GitHub"><code>cli.py</code></a></td></tr>
 <tr><td><b><code>@property</code></b></td><td>A method you read like an attribute (<code>w.avg_price</code> with no brackets).</td><td><code>Window.start</code>, <code>.end</code>, <code>.avg_price</code></td></tr>
 <tr><td><b>Dict / set operations</b></td><td><code>set(a) | set(b)</code> is the union of keys. <code>d.get(k)</code> returns <code>None</code> if missing.</td><td><code>merge()</code></td></tr>
 <tr><td><b>List and dict comprehensions</b></td><td>Build a collection in one line.</td><td><code>{_parse(r["valid_from"]): float(...) for r in ...}</code></td></tr>
@@ -640,13 +1049,21 @@ Because the script re-runs on every click, without a cache it would hit both API
 <tr><td><b>Regular expressions</b></td><td>Pattern matching on text.</td><td><code>POSTCODE_RE</code>, whitespace stripping</td></tr>
 <tr><td><b>Custom exceptions</b></td><td>Your own error types.</td><td><code>DataSourceError(RuntimeError)</code></td></tr>
 <tr><td><b><code>raise … from</code></b></td><td><code>from exc</code> chains errors. <code>from None</code> hides the cause.</td><td><code>_get()</code>, <code>send_telegram()</code></td></tr>
-<tr><td><b><code>argparse</code></b></td><td>Standard-library command-line parsing, with custom <code>type=</code> validators.</td><td><code>cli.py</code></td></tr>
-<tr><td><b>Environment variables</b></td><td>Settings kept outside the code. <code>os.environ.get("NAME")</code>.</td><td><code>notify.py</code></td></tr>
+<tr><td><b><code>argparse</code></b></td><td>Standard-library command-line parsing, with custom <code>type=</code> validators.</td><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/cli.py" target="_blank" rel="noopener" title="Open cli.py on GitHub"><code>cli.py</code></a></td></tr>
+<tr><td><b>Environment variables</b></td><td>Settings kept outside the code. <code>os.environ.get("NAME")</code>.</td><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/notify.py" target="_blank" rel="noopener" title="Open notify.py on GitHub"><code>notify.py</code></a></td></tr>
 <tr><td><b>Exit codes</b></td><td><code>sys.exit(0)</code> = success, non-zero = failure.</td><td><code>main()</code> returns 0 or 1</td></tr>
 <tr><td><b>Lazy import</b></td><td>Import inside a function, only when needed.</td><td><code>from .notify import send_telegram</code> inside <code>main()</code></td></tr>
-<tr><td><b>Relative imports</b></td><td><code>from .planner import …</code>: the dot means "this package".</td><td>Inside <code>offpeak/</code></td></tr>
-<tr><td><b><code>__main__.py</code></b></td><td>The file run by <code>python -m package</code>.</td><td><code>offpeak/__main__.py</code></td></tr>
+<tr><td><b>Relative imports</b></td><td><code>from .planner import …</code>: the dot means "this package".</td><td>Inside <a class="gh" href="https://github.com/Bhagy3sh/offpeak/tree/main/offpeak" target="_blank" rel="noopener" title="Open offpeak/ on GitHub"><code>offpeak/</code></a></td></tr>
+<tr><td><b><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/__main__.py" target="_blank" rel="noopener" title="Open __main__.py on GitHub"><code>__main__.py</code></a></b></td><td>The file run by <code>python -m package</code>.</td><td><a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/__main__.py" target="_blank" rel="noopener" title="Open offpeak/__main__.py on GitHub"><code>offpeak/__main__.py</code></a></td></tr>
 <tr><td><b>Docstrings</b></td><td>The string right under a <code>def</code> that explains it.</td><td>Every function</td></tr>
+<tr><td><b>Default dataclass field</b> <span class="pill">new</span></td><td><code>runs_per_week: int = 3</code> gives a field a default.</td><td><code>Appliance</code></td></tr>
+<tr><td><b><code>divmod</code></b> <span class="pill">new</span></td><td>Quotient and remainder in one call.</td><td><code>countdown()</code></td></tr>
+<tr><td><b>Summing booleans</b> <span class="pill">new</span></td><td><code>True</code> is 1, so <code>sum(v &lt; x for v in values)</code> counts matches.</td><td><code>price_level()</code></td></tr>
+<tr><td><b><code>.date()</code> and <code>strftime("%A")</code></b> <span class="pill">new</span></td><td>Compare calendar days; format a weekday name.</td><td><code>day_label()</code></td></tr>
+<tr><td><b><code>or</code> as a fallback</b> <span class="pill">new</span></td><td><code>x or default</code> uses the default when <code>x</code> is <code>None</code>/0.</td><td><code>(saved_pence or 0)</code>, <code>... or saved_appliance</code></td></tr>
+<tr><td><b><code>html.escape</code></b> <span class="pill">new</span></td><td>Makes text safe to put inside HTML.</td><td><code>escape(region)</code> in <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a></td></tr>
+<tr><td><b>Joining with <code>"\r\n"</code></b> <span class="pill">new</span></td><td>Control which line ending a text file uses.</td><td><code>make_ics()</code></td></tr>
+<tr><td><b>Session / URL state</b> <span class="pill">new</span></td><td>Dictionary-like stores that survive Streamlit reruns.</td><td><code>st.session_state</code>, <code>st.query_params</code></td></tr>
 <tr><td><b>f-strings and format specs</b></td><td><code>f"{x:.1f}"</code> is one decimal place; <code>{x:.0f}</code> is none.</td><td><code>summary()</code></td></tr>
 </table></div>
 
@@ -662,11 +1079,13 @@ Because the script re-runs on every click, without a cache it would hit both API
     <span class="k">return</span> chosen</code></pre>
 <p>Two windows do not overlap if one ends before the other starts. <code>all(...)</code> checks that for every window already chosen. For the first window <code>chosen</code> is empty, and <code>all([])</code> is <code>True</code>, so the best window is always kept.</p>
 </details>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(9)</span></summary><ul><li><b>List and dict comprehensions</b>: Build a list or dictionary in one line from a loop. <a class="src" href="https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>lambda</b>: A tiny unnamed function, handy for sort keys. <a class="src" href="https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>Docstring</b>: The text in quotes right under a <code>def</code> that explains what it does. <a class="src" href="https://peps.python.org/pep-0257/" target="_blank" rel="noopener">Source: PEP 257 ↗</a></li><li><b>Virtual environment</b>: A private set of packages per project. <a class="src" href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>Regular expressions</b>: Text patterns for checking or extracting text. <a class="src" href="https://docs.python.org/3/howto/regex.html" target="_blank" rel="noopener">Source: Python Regex HOWTO ↗</a></li><li><b>Exceptions</b>: Python's way to signal and handle errors with <code>try</code> / <code>except</code> / <code>raise</code>. <a class="src" href="https://docs.python.org/3/tutorial/errors.html" target="_blank" rel="noopener">Source: Python tutorial ↗</a></li><li><b>Built-in functions</b>: The full list of functions available everywhere, such as <code>any</code>, <code>zip</code>, <code>divmod</code>, <code>sum</code>. <a class="src" href="https://docs.python.org/3/library/functions.html" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>The datetime module</b>: Dates, times, durations and time zones. <a class="src" href="https://docs.python.org/3/library/datetime.html" target="_blank" rel="noopener">Source: Python docs ↗</a></li><li><b>The json module</b>: Reading and writing JSON. <a class="src" href="https://docs.python.org/3/library/json.html" target="_blank" rel="noopener">Source: Python docs ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="decisions">
-<h2>16. Design decisions &amp; bugs fixed</h2>
+<h2>23. Design decisions &amp; bugs fixed</h2>
 
 <h3>Conventions that shape every file</h3>
 <ul>
@@ -700,13 +1119,20 @@ Because the script re-runs on every click, without a cache it would hit both API
 <tr><td>Try every window (brute force)</td><td>There are at most ~96 slots, so checking every window is instant. A smarter algorithm would be more code for no benefit.</td></tr>
 <tr><td>Average price across the window</td><td>Assumes energy use is spread evenly. Simple and fair for an estimate. Real appliances have peaks (e.g. the heating phase), which the code does not model.</td></tr>
 <tr><td><code>balanced</code> = equal weights after 0–1 scaling</td><td>Needs no tuning and is easy to explain. A weight slider could be added later.</td></tr>
+<tr><td>Design the UI around Fogg's B=MAP model</td><td>It gives every screen element a reason to exist (ability, motivation, prompt, celebration) and is easy to explain in an interview.</td></tr>
+<tr><td>Helpers in <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/planner.py" target="_blank" rel="noopener" title="Open planner.py on GitHub"><code>planner.py</code></a>, not <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/app.py" target="_blank" rel="noopener" title="Open app.py on GitHub"><code>app.py</code></a></td><td><code>day_label</code>, <code>countdown</code> and <code>price_level</code> are pure, so they can be unit-tested without a browser.</td></tr>
+<tr><td>Calendar file instead of push notifications</td><td>An <code>.ics</code> works in every calendar app with no accounts, servers or permissions.</td></tr>
+<tr><td>Relative "right now" signal (thirds)</td><td>Judging cheap/pricey against the next 48 hours stays meaningful when prices are generally high or low.</td></tr>
+<tr><td>Session tally, not a database</td><td>Zero storage and no privacy concerns. The trade-off is it resets when the tab closes.</td></tr>
 <tr><td>Fall back to a default Agile product</td><td>The app should still work if the product list is unavailable.</td></tr>
 </table></div>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(5)</span></summary><ul><li><b>Immutable object</b>: An object that can't change after it's made, which makes bugs less likely. <a class="src" href="https://en.wikipedia.org/wiki/Immutable_object" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Brute force vs smarter algorithms</b>: Checking everything is fine when the data is small. <a class="src" href="https://en.wikipedia.org/wiki/Brute-force_search" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Cross-site scripting (XSS)</b>: An attack that sneaks code into a page through unescaped text. Offpeak escapes the region name before putting it in HTML. <a class="src" href="https://owasp.org/www-community/attacks/xss/" target="_blank" rel="noopener">Source: OWASP ↗</a></li><li><b>Web fonts from Google</b>: The UI's fonts, Space Grotesk and JetBrains Mono. <a class="src" href="https://fonts.google.com/specimen/Space+Grotesk" target="_blank" rel="noopener">Source: Google Fonts ↗</a></li><li><b>MCP (Model Context Protocol)</b>: A standard for letting AI assistants call tools. A possible future add-on mentioned in the roadmap. <a class="src" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Source: modelcontextprotocol.io ↗</a></li></ul></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="limits">
-<h2>17. Limits &amp; honesty</h2>
+<h2>24. Limits &amp; honesty</h2>
 <p>The project states its limits openly. That is a feature, not a flaw.</p>
 <ul>
 <li><b>Money savings only apply to Agile Octopus</b> (or a similar half-hourly tariff). On a normal fixed-rate tariff, a kWh costs the same at any time. The carbon advice helps everyone.</li>
@@ -715,20 +1141,24 @@ Because the script re-runs on every click, without a cache it would hit both API
 <li><b>Appliance energy figures are estimates.</b> Users can override them.</li>
 <li><b>Carbon figures are forecasts</b>, not measurements.</li>
 <li><b>The "even spread" assumption.</b> Cost is average price × kWh, as if the appliance used power evenly throughout the run.</li>
+<li><b>Yearly figures are estimates.</b> They multiply <i>today's</i> saving by runs per week × 52. Real savings vary every day, and the runs-per-week values are guesses you can change.</li>
+<li><b>The "this visit" tally is an estimate and is temporary.</b> It resets when the tab closes and isn't a measurement.</li>
+<li><b>The look depends on the internet and on Streamlit internals.</b> Fonts load from Google (system fonts are the fallback), and some CSS targets Streamlit's internal names.</li>
 <li><b>Postcode check is shape-only</b> until Octopus confirms a region exists.</li>
 </ul>
 </section>
 
 <!-- ===================================================== -->
 <section id="status">
-<h2>18. Status &amp; next steps</h2>
+<h2>25. Status &amp; next steps</h2>
+<p class="srcbar">📄 <b>Source on GitHub:</b> <a href="https://github.com/Bhagy3sh/offpeak/blob/main/REMAINING_BLOCKERS.md" target="_blank" rel="noopener"><code>REMAINING_BLOCKERS.md</code></a></p>
 <div class="tbl-wrap"><table>
 <tr><th>Part</th><th>Status</th></tr>
 <tr><td>Data clients (Octopus + Carbon Intensity)</td><td><span class="pill">Working</span> live, no API key</td></tr>
 <tr><td>Planner (price / carbon / balanced)</td><td><span class="pill">Working</span></td></tr>
 <tr><td>Command line, all options</td><td><span class="pill">Working</span> tested with live data</td></tr>
-<tr><td>Streamlit web app</td><td><span class="pill">Working</span> tested in a browser</td></tr>
-<tr><td>Automated tests</td><td><span class="pill">22 passing</span></td></tr>
+<tr><td>Streamlit web app (new behaviour-designed UI)</td><td><span class="pill">Working</span> redesigned; the earlier version was tested in a browser</td></tr>
+<tr><td>Automated tests</td><td><span class="pill">36 passing</span></td></tr>
 <tr><td>Telegram sending</td><td><span class="pill warn">Needs a real test</span> only tested with a fake</td></tr>
 <tr><td>Daily GitHub workflow</td><td><span class="pill warn">Not run yet</span> needs secrets</td></tr>
 <tr><td>Public deployment</td><td><span class="pill warn">Not done</span> needs the author's accounts</td></tr>
@@ -749,7 +1179,7 @@ Because the script re-runs on every click, without a cache it would hit both API
 
 <!-- ===================================================== -->
 <section id="interview">
-<h2>19. Interview Q&amp;A</h2>
+<h2>26. Interview Q&amp;A</h2>
 <p>Click a question to see a short answer you could build on.</p>
 
 <details><summary>What does your project do, in two sentences?</summary>
@@ -759,7 +1189,7 @@ Because the script re-runs on every click, without a cache it would hit both API
 <p>I merge price and carbon into 30-minute slots. For an appliance that runs <i>n</i> half hours, I build every window of <i>n</i> consecutive slots, throw out windows with gaps or missing data, and rank by average price, average carbon, or a 50/50 blend after scaling both to 0–1. I show the best, plus two non-overlapping alternatives. It is brute force, which is fine because there are under a hundred slots.</p></details>
 
 <details><summary>Why did you separate <code>sources.py</code> from <code>planner.py</code>?</summary>
-<p>So the logic can be tested without the network. All the tests use made-up slots and run in milliseconds. If the API changes shape, only <code>sources.py</code> needs fixing.</p></details>
+<p>So the logic can be tested without the network. All the tests use made-up slots and run in milliseconds. If the API changes shape, only <a class="gh" href="https://github.com/Bhagy3sh/offpeak/blob/main/offpeak/sources.py" target="_blank" rel="noopener" title="Open sources.py on GitHub"><code>sources.py</code></a> needs fixing.</p></details>
 
 <details><summary>How do you handle time zones and daylight saving?</summary>
 <p>Everything internal is timezone-aware UTC. I convert to <code>Europe/London</code> only when displaying. For <code>--finish-by 07:00</code>, I build 07:00 in UK time and convert it to UTC, so it is correct across the BST/GMT switch.</p></details>
@@ -771,7 +1201,7 @@ Because the script re-runs on every click, without a cache it would hit both API
 <p>It is only ever in environment variables (GitHub Actions secrets in production), never in code. Because the token is part of the request URL, I also stop network errors from printing the URL, and a test proves the token never appears in an error message.</p></details>
 
 <details><summary>How did you test it?</summary>
-<p>22 pytest tests with synthetic data cover the planner (cheapest window, gaps, deadlines, negative prices, overlap rules) and Telegram (with a fake <code>requests.post</code>). A GitHub Action runs them on every push. I also ran the CLI and web app against live data.</p></details>
+<p>36 pytest tests with synthetic data cover the planner (cheapest window, gaps, deadlines, negative prices, overlap rules), the UI helpers (day labels, countdown, cheap/average/pricey, the calendar file) and Telegram (with a fake <code>requests.post</code>). A GitHub Action runs them on every push. I also ran the CLI and web app against live data.</p></details>
 
 <details><summary>What are the limitations?</summary>
 <p>Savings need a half-hourly tariff; prices for tomorrow only appear at about 4pm; appliance energy numbers are estimates; carbon is a forecast; and it covers Great Britain only. I assume even energy use through a run, which a real heating cycle does not follow exactly.</p></details>
@@ -779,19 +1209,40 @@ Because the script re-runs on every click, without a cache it would hit both API
 <details><summary>What would you add next?</summary>
 <p>Real deployment and user feedback first. Then a deadline input and Telegram button in the web app, a weight slider for "balanced", tracking real savings per user, and maybe an MCP server so AI assistants can ask the planner directly.</p></details>
 
+<details><summary>Why did you design the web app the way you did?</summary>
+<p>I used BJ Fogg's Behavior Model: behaviour happens when there is motivation, ability and a prompt. Ability: two taps, and the postcode is remembered in the URL. Motivation: a "right now" signal and an honest yearly estimate. Prompt: a calendar reminder. Then a celebration button, because feedback is what turns a one-off into a habit.</p></details>
+
+<details><summary>How does the "right now" indicator work?</summary>
+<p>It takes the current half hour's price (or carbon) and works out what share of the upcoming values are lower. Bottom third is "cheap", top third is "pricey", the rest "average". It's relative to the forecast, so it stays meaningful on a high-price or low-price day.</p></details>
+
+<details><summary>How does the calendar reminder work?</summary>
+<p>It builds a plain-text iCalendar (<code>.ics</code>) file: one event with the UTC start and end, plus an alarm 10 minutes before. Special characters are escaped and lines end in CRLF as the standard requires. Any calendar app can open it, so there are no accounts or servers.</p></details>
+
+<details><summary>How do you stop bad input breaking the HTML you generate?</summary>
+<p>Anything that comes from outside, like the region name from the API, goes through <code>html.escape</code> before it is placed in HTML, which prevents cross-site scripting. URL values are validated too: the appliance must be a real key, otherwise it falls back to the default.</p></details>
+
 <details><summary>Why Streamlit?</summary>
 <p>It gives a usable web app from plain Python, so I could spend my time on the logic and the data rather than front-end code. For a small tool with a few inputs and two charts, that is the right trade.</p></details>
 </section>
 
 <!-- ===================================================== -->
 <section id="glossary">
-<h2>20. Glossary</h2>
+<h2>27. Glossary</h2>
 <div class="tbl-wrap"><table>
 <tr><th>Term</th><th>Meaning</th></tr>
 <tr><td>Agile Octopus</td><td>A UK electricity tariff whose unit price changes every half hour.</td></tr>
 <tr><td>API</td><td>A way for programs to ask other programs for data, usually over HTTP, returning JSON.</td></tr>
 <tr><td>BST / GMT</td><td>British Summer Time (UTC+1) / Greenwich Mean Time (UTC+0).</td></tr>
 <tr><td>Cache</td><td>A saved copy of an earlier answer, reused to avoid repeating slow work.</td></tr>
+<tr><td>B=MAP</td><td>BJ Fogg's model: Behaviour = Motivation + Ability + Prompt.</td></tr>
+<tr><td>Tiny Habits</td><td>Fogg's method: start tiny, attach to an existing routine, celebrate straight away.</td></tr>
+<tr><td>.ics / iCalendar</td><td>A text file format that calendar apps use for events.</td></tr>
+<tr><td>Query parameter</td><td>The <code>?key=value</code> part of a URL.</td></tr>
+<tr><td>Session state</td><td>Data Streamlit keeps for one visitor's tab, across script reruns.</td></tr>
+<tr><td>Placeholder (<code>st.empty</code>)</td><td>A reserved spot on the page that you fill in later.</td></tr>
+<tr><td>CSS</td><td>The language that controls how web pages look.</td></tr>
+<tr><td>XSS</td><td>Cross-site scripting: an attack that injects code into a page through unescaped text.</td></tr>
+<tr><td>Tercile</td><td>One of three equal-sized groups (bottom, middle, top third).</td></tr>
 <tr><td>Carbon intensity</td><td>Grams of CO₂ per kWh of electricity generated, at a given moment.</td></tr>
 <tr><td>CI</td><td>Continuous integration: tests run automatically on every push.</td></tr>
 <tr><td>cron</td><td>A schedule format. <code>0 17 * * *</code> = minute 0, hour 17, every day.</td></tr>
@@ -818,7 +1269,7 @@ Because the script re-runs on every click, without a cache it would hit both API
 
 <!-- ===================================================== -->
 <section id="cheatsheet">
-<h2>21. Command cheat sheet</h2>
+<h2>28. Command cheat sheet</h2>
 <p>All from the project root in PowerShell on Windows.</p>
 <pre><code><span class="c"># one-time setup</span>
 python -m venv .venv
@@ -834,6 +1285,7 @@ python -m venv .venv
 
 <span class="c"># web app</span>
 .venv\Scripts\streamlit run app.py
+<span class="c"># open the app already set up (bookmark-style): http://localhost:8501/?pc=SW1A+1AA&a=ev</span>
 
 <span class="c"># send to Telegram (after setting the two environment variables)</span>
 $env:OFFPEAK_TELEGRAM_TOKEN = "your-token"
@@ -854,7 +1306,10 @@ $env:PYTHONIOENCODING = "utf-8"</code></pre>
 <tr><td>SSL / certificate error</td><td>Is <code>truststore</code> installed? <code>pip install -r requirements.txt</code>.</td></tr>
 <tr><td>Not sent to Telegram</td><td>The two environment variables are missing or wrong.</td></tr>
 </table></div>
+
+<details class="kw" open><summary>🔑 Keywords in this section <span class="n">(2)</span></summary><ul><li><b>Environment variable in PowerShell</b>: <code>$env:NAME = "value"</code> sets a variable for the current terminal only. Programs read it with <code>os.environ</code>. <a class="src" href="https://en.wikipedia.org/wiki/Environment_variable" target="_blank" rel="noopener">Source: Wikipedia ↗</a></li><li><b>Query-string bookmark</b>: <code>?pc=…&amp;a=…</code> after the app's address pre-selects postcode and appliance. <a class="src" href="https://docs.streamlit.io/develop/api-reference/caching-and-state/st.query_params" target="_blank" rel="noopener">Source: Streamlit docs ↗</a></li></ul></details>
 </section>
+
 
 <footer style="color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px">
   Built from the Offpeak source code in this repository. Figures in the demo and sample output are illustrative.
@@ -975,6 +1430,39 @@ $env:PYTHONIOENCODING = "utf-8"</code></pre>
   }
   ["d-app", "d-fin"].forEach(id => $(id).addEventListener("change", render));
   document.querySelectorAll('input[name=obj]').forEach(r => r.addEventListener("change", render));
+  render();
+})();
+
+/* Demo for the UI helpers: a JavaScript port of price_level() and countdown() from planner.py. */
+(function () {
+  const upcoming = [29, 28, 26, 22, 17, 11, 7, 5, -2, -4, 3, 9, 15, 21, 26, 30];
+  function priceLevel(value, vals) {
+    if (vals.length < 3 || Math.min(...vals) === Math.max(...vals)) return "average";
+    const below = vals.filter(v => v < value).length / vals.length;
+    if (below < 1 / 3) return "cheap";
+    if (below >= 2 / 3) return "pricey";
+    return "average";
+  }
+  function countdown(minutes) {
+    if (minutes <= 0) return "now";
+    const h = Math.floor(minutes / 60), m = minutes % 60;
+    if (h === 0) return "in " + m + "m";
+    return m === 0 ? "in " + h + "h" : "in " + h + "h " + m + "m";
+  }
+  const advice = { cheap: "A good time to run it.", average: "Fine, but there are better times.", pricey: "Hold off if you can." };
+  const price = document.getElementById("h-price"), mins = document.getElementById("h-min");
+  function render() {
+    const p = Number(price.value), m = Number(mins.value);
+    document.getElementById("h-pv").textContent = p;
+    document.getElementById("h-mv").textContent = m;
+    const lvl = priceLevel(p, upcoming);
+    const below = upcoming.filter(v => v < p).length;
+    document.getElementById("h-out").textContent =
+      "Right now: " + p + " p/kWh · " + lvl + ". " + advice[lvl] +
+      "\n(" + below + " of " + upcoming.length + " upcoming prices are lower, i.e. " + Math.round(below / upcoming.length * 100) + "%)" +
+      "\nBest slot starts " + countdown(m);
+  }
+  price.addEventListener("input", render); mins.addEventListener("input", render);
   render();
 })();
 </script>

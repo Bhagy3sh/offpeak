@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offpeak: Knowledge Base</title>
+<style>
+  :root {
+    --bg: #f7f8f6; --panel: #ffffff; --ink: #1c2321; --muted: #5b6764; --line: #dfe5e2;
+    --accent: #0b6e68; --accent-soft: #e0f1ef; --price: #1f5fa8; --carbon: #2e7d4f;
+    --warn: #a15c00; --warn-soft: #fff3df; --code-bg: #f1f4f2; --code-ink: #1c2321;
+    --good: #0b6e68;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121716; --panel: #1a2120; --ink: #e6ecea; --muted: #9aa7a3; --line: #2b3533;
+      --accent: #4fc3bb; --accent-soft: #17302e; --price: #6aa6ec; --carbon: #6cc28c;
+      --warn: #f0b45a; --warn-soft: #33281a; --code-bg: #0f1514; --code-ink: #dbe6e3;
+      --good: #4fc3bb;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+  nav.side { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+             padding: 24px 18px; border-right: 1px solid var(--line); font-size: 14px; }
+  nav.side .brand { font-weight: 700; font-size: 20px; margin-bottom: 4px; }
+  nav.side .sub { color: var(--muted); margin-bottom: 18px; font-size: 13px; }
+  nav.side a { display: block; padding: 4px 8px; color: var(--ink); text-decoration: none; border-radius: 6px; }
+  nav.side a:hover { background: var(--accent-soft); }
+  nav.side .grp { margin: 14px 8px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  section { margin-bottom: 56px; }
+  h1 { font-size: 36px; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 26px; margin: 0 0 12px; padding-top: 8px; border-top: 1px solid var(--line); padding-top: 28px; }
+  h3 { font-size: 19px; margin: 28px 0 8px; }
+  h4 { font-size: 15px; margin: 18px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  p { margin: 0 0 12px; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 62ch; }
+  a { color: var(--accent); }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .9em;
+         background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); color: var(--code-ink); padding: 14px 16px; border-radius: 10px;
+        overflow-x: auto; font: 13.5px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace;
+        border: 1px solid var(--line); margin: 10px 0 16px; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  .k { color: var(--accent); font-weight: 600; }
+  .c { color: var(--muted); font-style: italic; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .grid2 .card { margin: 0; }
+  .note, .warn { border-radius: 10px; padding: 12px 16px; margin: 14px 0; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+  .warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .note b:first-child, .warn b:first-child { display: block; margin-bottom: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: 15px; background: var(--panel);
+          border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: none; }
+  .tbl-wrap { overflow-x: auto; }
+  .pill { display: inline-block; font-size: 12px; padding: 1px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  ul, ol { padding-left: 22px; margin: 0 0 12px; }
+  li { margin-bottom: 4px; }
+  /* flow diagram */
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 16px 0; }
+  .flow .box { flex: 1 1 150px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .flow .box b { display: block; color: var(--accent); }
+  .flow .arrow { align-self: center; color: var(--muted); font-size: 20px; }
+  /* demo */
+  .demo { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; font-size: 14px; }
+  .controls label { display: flex; flex-direction: column; gap: 3px; color: var(--muted); }
+  .controls select, .controls input[type=number] { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .controls .radios { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; color: var(--ink); }
+  .demo svg { width: 100%; height: auto; display: block; }
+  .demo .result { margin-top: 10px; font-size: 15px; padding: 10px 12px; background: var(--accent-soft); border-radius: 8px; white-space: pre-line; }
+  .legend { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .legend span { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 10px; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.side { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+    main { padding: 24px 18px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="side" aria-label="Contents">
+  <div class="brand">⚡ Offpeak</div>
+  <div class="sub">Knowledge base</div>
+  <div class="grp">Start here</div>
+  <a href="#what">1. What is Offpeak?</a>
+  <a href="#concepts">2. Ideas you need first</a>
+  <a href="#bigpicture">3. The big picture</a>
+  <a href="#files">4. Project map</a>
+  <div class="grp">The code</div>
+  <a href="#sources">5. sources.py (data in)</a>
+  <a href="#planner">6. planner.py (the brain)</a>
+  <a href="#demo">7. Try the algorithm</a>
+  <a href="#appliances">8. appliances.py</a>
+  <a href="#cli">9. cli.py (terminal)</a>
+  <a href="#app">10. app.py (web app)</a>
+  <a href="#notify">11. notify.py (Telegram)</a>
+  <div class="grp">Around the code</div>
+  <a href="#trace">12. One request, start to end</a>
+  <a href="#tests">13. Tests</a>
+  <a href="#automation">14. GitHub Actions</a>
+  <a href="#python">15. Python features used</a>
+  <a href="#decisions">16. Design decisions & bugs fixed</a>
+  <a href="#limits">17. Limits & honesty</a>
+  <a href="#status">18. Status & next steps</a>
+  <a href="#interview">19. Interview Q&amp;A</a>
+  <a href="#glossary">20. Glossary</a>
+  <a href="#cheatsheet">21. Command cheat sheet</a>
+</nav>
+
+<main>
+
+<header>
+  <h1>Offpeak: how it works</h1>
+  <p class="lede">A guided tour of the whole project for someone who knows Python basics but is new to APIs, dataclasses, testing, and deployment. Every section links back to real files in the repository.</p>
+  <p><span class="pill">Python</span> <span class="pill">Streamlit</span> <span class="pill">REST APIs</span> <span class="pill">pytest</span> <span class="pill">GitHub Actions</span> <span class="pill">Telegram Bot API</span></p>
+</header>
+
+<!-- ===================================================== -->
+<section id="what">
+<h2>1. What is Offpeak?</h2>
+<p>Electricity in Great Britain does not cost the same all day. On a <b>half-hourly tariff</b> such as <i>Agile Octopus</i>, the price per unit of electricity changes every 30 minutes. It might be 30p at 6pm and close to nothing (or even negative) at 3am. The <b>carbon intensity</b> (how much CO₂ is released to make each unit) also changes, mostly with how windy and sunny it is.</p>
+<p>That data is public, but nobody wants to check two websites before starting the dishwasher. <b>Offpeak does the checking.</b> You give it a postcode and an appliance. It answers: <i>"Start at Tue 02:00, finish 04:00. Saves 18p compared with starting now."</i></p>
+
+<div class="grid2">
+  <div class="card"><b>Three ways to use it</b>
+    <ul><li>A <b>web app</b> (Streamlit) with charts</li><li>A <b>command-line tool</b></li><li>A <b>daily Telegram message</b>, sent by GitHub Actions</li></ul></div>
+  <div class="card"><b>Three goals you can choose</b>
+    <ul><li><code>price</code>: cheapest</li><li><code>carbon</code>: greenest</li><li><code>balanced</code>: a fair mix of both</li></ul></div>
+  <div class="card"><b>Four appliance presets</b>
+    <ul><li>Washing machine</li><li>Dishwasher</li><li>Tumble dryer</li><li>Electric car</li></ul></div>
+</div>
+
+<div class="note"><b>Why it exists (the portfolio angle)</b>
+It is a small, finished product with real users, built to be explained line by line in an interview. That is why the code is deliberately simple: standard library plus a few well-known packages, short functions, and tests.</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="concepts">
+<h2>2. Ideas you need first</h2>
+<p>You do not need to be an energy expert. These six ideas explain nearly everything the code does.</p>
+
+<h3>kWh and pence per kWh</h3>
+<p>A <b>kilowatt-hour (kWh)</b> is the unit electricity is sold in: one kilowatt used for one hour. A washing machine cycle uses about 0.9 kWh. A price of <b>20p/kWh</b> means that cycle costs <code>0.9 × 20 = 18p</code>. In the code, prices are always "pence per kWh including VAT".</p>
+
+<h3>Half-hourly slots</h3>
+<p>Prices and carbon figures come as one value per <b>30-minute slot</b>: 00:00–00:30, 00:30–01:00, and so on. Offpeak calls one of these a <code>Slot</code>. An appliance that runs for 2 hours occupies 4 slots in a row. We average those 4 prices to estimate the cost.</p>
+
+<h3>Agile Octopus</h3>
+<p>A tariff from Octopus Energy where the unit price follows the wholesale market, set per half hour. <b>Tomorrow's prices are published at about 4pm UK time.</b> Late in the evening Offpeak can therefore see only a few hours of prices. Prices can go <b>negative</b> (you are paid to use electricity, when there is too much wind power).</p>
+
+<h3>Carbon intensity</h3>
+<p>Measured in <b>gCO₂ per kWh</b>: grams of carbon dioxide released per unit of electricity. A windy night might be 40 g/kWh. A calm evening peak might be 250 g/kWh. The National Grid publishes a 48-hour <i>forecast</i> for each region. It is a forecast, not a measurement.</p>
+
+<h3>Regions</h3>
+<p>Great Britain is divided into 14 electricity regions, each labelled by a letter (London is <code>C</code>). Agile prices differ by region, so we first turn a postcode into a region letter.</p>
+
+<h3>UTC vs UK time</h3>
+<p>The clocks go forward in summer (BST) and back in winter (GMT), which makes date maths painful. The rule used throughout the project: <b>store and calculate everything in UTC, and only convert to UK time when showing it to a human.</b> Every <code>datetime</code> has a timezone attached ("aware"). Naive datetimes are never used.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="bigpicture">
+<h2>3. The big picture</h2>
+<p>Every way of using Offpeak (web, terminal, Telegram) follows the same pipeline:</p>
+
+<div class="flow">
+  <div class="box"><b>1. Postcode</b>Typed by the user, cleaned and checked</div><div class="arrow">→</div>
+  <div class="box"><b>2. Fetch</b><code>sources.py</code> calls two APIs over the internet</div><div class="arrow">→</div>
+  <div class="box"><b>3. Merge</b>Prices + carbon joined into half-hour <code>Slot</code>s</div><div class="arrow">→</div>
+  <div class="box"><b>4. Plan</b><code>planner.py</code> tries every window and ranks them</div><div class="arrow">→</div>
+  <div class="box"><b>5. Show</b>Text for the terminal/Telegram, or charts for the web</div>
+</div>
+
+<div class="card">
+<b>The key design idea: keep the network separate from the logic.</b>
+<p style="margin-top:6px">Only <code>sources.py</code> touches the internet. <code>planner.py</code> is "pure": give it a list of slots, get a plan back, with no side effects. That means we can test the planner with made-up numbers in milliseconds, without Wi-Fi, and without the real APIs changing under our feet.</p>
+</div>
+
+<h3>Who depends on whom</h3>
+<pre><code>app.py ─────┐
+cli.py ─────┼──▶ planner.py   (pure logic: Slot, Window, Plan, ...)
+            ├──▶ sources.py   (the ONLY file that uses the network)
+            ├──▶ appliances.py (presets: kWh + hours)
+cli.py ─────┴──▶ notify.py    (only if --telegram is passed)
+
+tests/ ──▶ planner.py, sources.py (pure helpers only), notify.py (with a fake requests.post)</code></pre>
+<p>Arrows point from "uses" to "is used". Nothing imports <code>app.py</code> or <code>cli.py</code>, so they are the outer layer. <code>planner.py</code> imports nothing from the project at all.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="files">
+<h2>4. Project map</h2>
+<div class="tbl-wrap"><table>
+<tr><th>File</th><th>Job</th><th>Touches network?</th></tr>
+<tr><td><code>offpeak/sources.py</code></td><td>Talks to the Octopus and Carbon Intensity APIs. Validates postcodes. Raises <code>DataSourceError</code> on failure.</td><td><b>Yes</b> (only this file)</td></tr>
+<tr><td><code>offpeak/planner.py</code></td><td>The logic: <code>Slot</code>, <code>Window</code>, <code>merge</code>, <code>candidate_windows</code>, <code>rank</code>, <code>pick_distinct</code>, <code>make_plan</code>, <code>summary</code>.</td><td>No</td></tr>
+<tr><td><code>offpeak/appliances.py</code></td><td>Presets: how many kWh and how many hours each appliance uses.</td><td>No</td></tr>
+<tr><td><code>offpeak/cli.py</code></td><td>Command-line interface built with <code>argparse</code>.</td><td>Via sources</td></tr>
+<tr><td><code>offpeak/__main__.py</code></td><td>Makes <code>python -m offpeak</code> work by calling <code>cli.main()</code>.</td><td>No</td></tr>
+<tr><td><code>offpeak/notify.py</code></td><td>Sends a message through the Telegram Bot API.</td><td>Yes (Telegram only)</td></tr>
+<tr><td><code>app.py</code></td><td>Streamlit web app with Altair charts, 15-minute data cache.</td><td>Via sources</td></tr>
+<tr><td><code>tests/test_planner.py</code></td><td>18 tests with synthetic slots (covers planner and postcode helpers).</td><td>No</td></tr>
+<tr><td><code>tests/test_notify.py</code></td><td>4 tests with a fake <code>requests.post</code>.</td><td>No</td></tr>
+<tr><td><code>.github/workflows/tests.yml</code></td><td>Runs pytest on every push and pull request.</td><td>-</td></tr>
+<tr><td><code>.github/workflows/daily-telegram.yml</code></td><td>Sends the daily plan at 17:00 UTC.</td><td>-</td></tr>
+<tr><td><code>requirements.txt</code></td><td>List of packages to install.</td><td>-</td></tr>
+<tr><td><code>README.md</code>, <code>CLAUDE.md</code>, <code>REMAINING_BLOCKERS.md</code></td><td>Public description, working notes for the AI assistant, and a to-do list of things only the author can do.</td><td>-</td></tr>
+</table></div>
+
+<h3>Dependencies (<code>requirements.txt</code>)</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Package</th><th>Why it is there</th></tr>
+<tr><td><code>requests</code></td><td>Making HTTP calls to the APIs and to Telegram.</td></tr>
+<tr><td><code>truststore</code></td><td>Makes <code>requests</code> trust the operating system's HTTPS certificates. Fixes errors on school/office networks that inspect traffic.</td></tr>
+<tr><td><code>streamlit</code></td><td>Turns <code>app.py</code> into a web page without writing HTML/JS.</td></tr>
+<tr><td><code>altair</code></td><td>Draws the price and carbon charts.</td></tr>
+<tr><td><code>pandas</code></td><td>Required by Streamlit itself; our own code does not use it directly.</td></tr>
+<tr><td><code>tzdata</code></td><td>Time zone database. Windows does not ship one, and <code>zoneinfo</code> needs it for <code>Europe/London</code>.</td></tr>
+<tr><td><code>pytest</code></td><td>Runs the tests.</td></tr>
+<tr><td><code>charset-normalizer</code></td><td>Helper used by <code>requests</code> to detect text encodings.</td></tr>
+</table></div>
+</section>
+
+<!-- ===================================================== -->
+<section id="sources">
+<h2>5. <code>sources.py</code>: getting data in</h2>
+<p>This module is the only door to the internet. It uses two free APIs. Neither needs a key or an account.</p>
+
+<h3>The two APIs</h3>
+<div class="grid2">
+  <div class="card"><b>Octopus Energy API</b><br><code>https://api.octopus.energy/v1</code>
+    <ul>
+      <li>Postcode → region: <code>/industry/grid-supply-points/?postcode=…</code></li>
+      <li>Find the current Agile product: <code>/products/</code></li>
+      <li>Prices: <code>…/standard-unit-rates/?period_from=&amp;period_to=</code></li>
+      <li>We use <code>value_inc_vat</code> (pence/kWh)</li></ul></div>
+  <div class="card"><b>Carbon Intensity API</b><br><code>https://api.carbonintensity.org.uk</code>
+    <ul>
+      <li><code>/regional/intensity/{from}/fw48h/postcode/{outward}</code></li>
+      <li>Takes only the <b>outward code</b> (<code>SW1A</code>, not <code>SW1A 1AA</code>)</li>
+      <li>We use <code>intensity.forecast</code> (gCO₂/kWh)</li></ul></div>
+</div>
+
+<h3>Function by function</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Function</th><th>What it does</th></tr>
+<tr><td><code>normalise_postcode(pc)</code></td><td>Uppercases, strips spaces, checks it matches a regex for a full UK postcode, then puts the single space back: <code>"sw1a1aa"</code> → <code>"SW1A 1AA"</code>. Raises <code>ValueError</code> if invalid.</td></tr>
+<tr><td><code>outward_code(pc)</code></td><td>First half of a postcode (<code>"SW1A"</code>). Needed by the carbon API.</td></tr>
+<tr><td><code>_get(url, **params)</code></td><td>One shared helper for every GET request: adds a User-Agent, a 15-second timeout, checks for HTTP errors, parses JSON. Any failure becomes a <code>DataSourceError</code>.</td></tr>
+<tr><td><code>_iso(dt)</code> / <code>_parse(ts)</code></td><td>Convert between Python datetimes and the API's text format (<code>2026-01-15T12:00Z</code>). Always UTC.</td></tr>
+<tr><td><code>region_letter(pc)</code></td><td>Postcode → letter such as <code>"C"</code>. The API returns <code>"_C"</code>, so we strip the underscore.</td></tr>
+<tr><td><code>current_agile_product()</code></td><td>Octopus launches new Agile versions now and then, so we look up the newest one. If that lookup fails, fall back to <code>AGILE-24-10-01</code>.</td></tr>
+<tr><td><code>agile_prices(region, start, end)</code></td><td>Builds the tariff code <code>E-1R-{product}-{region}</code>, fetches the rates, returns <code>{slot_start: price}</code>.</td></tr>
+<tr><td><code>carbon_forecast(pc, start)</code></td><td>Returns <code>(region name, {slot_start: gCO₂/kWh})</code>. Handles the API sometimes returning <code>data</code> as a list and sometimes as an object.</td></tr>
+<tr><td><code>fetch_all(pc, now)</code></td><td>The one function the rest of the app calls. Rounds <code>now</code> down to the half hour, then gets region → prices → carbon. Returns <code>(region name, prices, carbon)</code>.</td></tr>
+</table></div>
+
+<h3>Things worth understanding</h3>
+<h4>Dictionaries keyed by time</h4>
+<p>Both price and carbon come back as <code>{datetime: value}</code> dicts. Because both use UTC slot starts as keys, the planner can join them easily (see <code>merge</code>).</p>
+
+<h4>One exception type for everything that can go wrong</h4>
+<pre><code><span class="k">class</span> DataSourceError(RuntimeError): ...
+
+<span class="k">except</span> (requests.RequestException, ValueError) <span class="k">as</span> exc:
+    <span class="k">raise</span> DataSourceError(f"Couldn't fetch {url}: {exc}") <span class="k">from</span> exc</code></pre>
+<p>Timeouts, DNS failures, HTTP 500s, and malformed JSON all become <code>DataSourceError</code>. The CLI and web app only need to catch that one type, and the user gets a readable message instead of a stack trace. <code>from exc</code> keeps the original error attached for debugging.</p>
+
+<h4>The <code>truststore</code> trick</h4>
+<pre><code><span class="k">try</span>:
+    <span class="k">import</span> truststore
+    truststore.inject_into_ssl()
+<span class="k">except</span> ImportError:
+    <span class="k">pass</span></code></pre>
+<p>On the author's school network, every request failed with <code>CERTIFICATE_VERIFY_FAILED</code>. Python bundles its own certificate list, but networks that inspect HTTPS traffic use their own certificate, which only the operating system knows about. <code>truststore</code> makes Python use the OS list, like a browser. The <code>try/except ImportError</code> means the code still works if the package is missing.</p>
+
+<h4>The postcode regex</h4>
+<pre><code>^[A-Z]{1,2}[0-9][A-Z0-9]?\s*[0-9][A-Z]{2}$</code></pre>
+<p>Reading left to right: 1–2 letters, a digit, an optional letter or digit, optional space, a digit, then 2 letters. That matches <code>M1 1AE</code>, <code>SW1A 1AA</code>, and <code>EH1 1YZ</code>. It checks the <i>shape</i> only. A well-formed but non-existent postcode passes here and is rejected later when Octopus finds no region for it.</p>
+
+<h4>Why the prices request ends up short</h4>
+<p><code>fetch_all</code> asks for 48 hours of prices, but Octopus only has data up to the end of the next day once it has published (around 4pm). Asking for more simply returns fewer slots. No error is raised.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="planner">
+<h2>6. <code>planner.py</code>: the brain</h2>
+<p>No network, no printing, no global state. Input: a list of slots. Output: a plan. This is the file that is easiest to test and the best one to explain in an interview.</p>
+
+<h3>The data types</h3>
+<pre><code><span class="k">@dataclass</span>(frozen=True)
+<span class="k">class</span> Slot:
+    start: datetime        <span class="c"># UTC, start of the 30-minute period</span>
+    price: float | None    <span class="c"># pence per kWh including VAT (None if unknown)</span>
+    carbon: int | None     <span class="c"># gCO2 per kWh (None if unknown)</span>
+
+<span class="k">@dataclass</span>(frozen=True)
+<span class="k">class</span> Window:
+    slots: tuple[Slot, ...]   <span class="c"># a run of back-to-back slots</span>
+    <span class="c"># properties: start, end, avg_price, avg_carbon</span>
+    <span class="c"># methods:    cost_pence(kwh), co2_grams(kwh)</span>
+
+<span class="k">@dataclass</span>(frozen=True)
+<span class="k">class</span> Plan:
+    best: Window
+    alternatives: list[Window]
+    now: Window | None      <span class="c"># what starting right now would look like</span>
+    worst: Window | None    <span class="c"># the most expensive (or dirtiest) option</span>
+    kwh: float</code></pre>
+<ul>
+<li><b>Slot</b>: one half hour, with a price and a carbon figure. Either can be <code>None</code>, because the price forecast is shorter than the carbon forecast.</li>
+<li><b>Window</b>: the candidate run. A 2-hour appliance gives a window of 4 slots. <code>end</code> is the last slot's start + 30 minutes. <code>avg_price</code> returns <code>None</code> if <i>any</i> slot is missing a price. We never guess.</li>
+<li><b>Plan</b>: the answer. It bundles the best window, up to two non-overlapping alternatives, the "start now" window for comparison, and the worst window.</li>
+</ul>
+<p><code>frozen=True</code> makes the objects immutable. Once created they cannot change, which removes a whole class of bugs.</p>
+
+<h3>The pipeline inside <code>make_plan</code></h3>
+<ol>
+<li><b><code>merge(prices, carbon)</code></b>: take the union of all timestamps from both dicts, sort them, and build a <code>Slot</code> for each. A missing value becomes <code>None</code> through <code>dict.get</code>.</li>
+<li><b><code>candidate_windows(...)</code></b>: slide a frame of <i>n</i> slots along the list, where <code>n = round(hours × 2)</code>. For each position:
+  <ul>
+    <li>skip it if the slots are not exactly 30 minutes apart (a gap in the data),</li>
+    <li>skip it if a value the objective needs is missing (price for <code>price</code>/<code>balanced</code>, carbon for <code>carbon</code>/<code>balanced</code>),</li>
+    <li>skip it if it starts before <code>earliest</code> (we cannot start in the past),</li>
+    <li>skip it if it ends after <code>finish_by</code> (the user's deadline).</li></ul></li>
+<li><b><code>rank(windows, objective)</code></b>: sort best-first.
+  <ul><li><code>price</code>: lowest average price first.</li>
+      <li><code>carbon</code>: lowest average carbon first.</li>
+      <li><code>balanced</code>: scale both to the range 0–1 across the candidates, then score = 0.5 × price + 0.5 × carbon. Lowest wins. Scaling matters because 20p and 200 g are not comparable until both are put on the same 0–1 scale.</li></ul></li>
+<li><b><code>pick_distinct(ranked, 3)</code></b>: walk down the ranking and keep a window only if it does not overlap any already chosen. Without this, the "top 3" would be the same window shifted by 30 minutes each time.</li>
+<li><b>Assemble the <code>Plan</code></b>: best = first pick, alternatives = the rest, worst = last of the ranking, now = the window that starts at the current half hour.</li>
+</ol>
+
+<h4>"Now" is rounded down to the half hour</h4>
+<pre><code>earliest = now - (now - now.replace(minute=0, second=0, microsecond=0)) % SLOT</code></pre>
+<p>If it is 12:10, then <code>now - 12:00 = 10 minutes</code>, and <code>10 min % 30 min = 10 min</code>, so <code>earliest = 12:00</code>. The slot already in progress counts as "now". Python lets you use <code>%</code> on <code>timedelta</code>s directly.</p>
+
+<h3>Turning a plan into words</h3>
+<p><code>summary(plan, appliance_name, region)</code> returns the plain-English message used by both the CLI and Telegram. Details worth noticing:</p>
+<ul>
+<li><b>Comparison baseline</b>: compare with "starting now" if that differs from the best window, otherwise with the worst time.</li>
+<li><b>Honest savings</b>: a saving under 0.5p is not shown ("Saves 0p" would be silly).</li>
+<li><b>Negative prices</b>: <code>describe_cost</code> says "you get paid about 5p" instead of "about -5p".</li>
+<li><b>Percentages</b>: <code>percent_less</code> returns <code>None</code> if the comparison price is zero or negative, because "% cheaper" is meaningless then.</li>
+<li><b>Missing prices</b>: if the best window has no price data, the message says "price not published yet (after ~4pm for tomorrow)".</li>
+<li><b>Time display</b>: <code>uk_time</code> converts to <code>Europe/London</code> just for printing.</li>
+</ul>
+
+<p>Sample output:</p>
+<pre><code>Best time for washing machine in London:
+  Start Wed 02:30, finish 04:30
+  4.2p/kWh, about 4p per run · 85 gCO2/kWh
+  Saves 17p compared with starting now, 81% cheaper
+  62% lower carbon than starting now
+  Other good start times: Wed 13:00, Wed 14:30</code></pre>
+<p class="legend">(Illustrative numbers. Real output depends on live data.)</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="demo">
+<h2>7. Try the algorithm</h2>
+<p>This is a JavaScript port of the same logic as <code>planner.py</code>, running on made-up data (8 hours of half-hour slots starting 22:00). Change the appliance or the goal and watch the best window move. Notice how <i>price</i>, <i>carbon</i>, and <i>balanced</i> can pick different times.</p>
+
+<div class="demo" id="demo-box">
+  <div class="controls">
+    <label>Appliance
+      <select id="d-app">
+        <option value="0.9,2">Washing machine (0.9 kWh, 2 h)</option>
+        <option value="1.1,2">Dishwasher (1.1 kWh, 2 h)</option>
+        <option value="2.5,1.5">Tumble dryer (2.5 kWh, 1.5 h)</option>
+        <option value="21,3">Electric car (21 kWh, 3 h)</option>
+      </select></label>
+    <div class="radios" role="radiogroup" aria-label="Objective">
+      <label style="flex-direction:row;gap:5px;color:inherit"><input type="radio" name="obj" value="price" checked> Price</label>
+      <label style="flex-direction:row;gap:5px;color:inherit"><input type="radio" name="obj" value="carbon"> Carbon</label>
+      <label style="flex-direction:row;gap:5px;color:inherit"><input type="radio" name="obj" value="balanced"> Balanced</label>
+    </div>
+    <label>Finish by (like <code>--finish-by</code>)
+      <select id="d-fin">
+        <option value="">No deadline</option>
+        <option value="8">02:00</option>
+        <option value="12">04:00</option>
+      </select></label>
+  </div>
+  <svg id="d-svg" viewBox="0 0 640 330" role="img" aria-label="Price and carbon bars for 16 half-hour slots with the recommended window highlighted"></svg>
+  <div class="legend">
+    <span style="background:var(--good)"></span>best window
+    <span style="background:var(--accent);opacity:.4"></span>other good start times
+    <span style="background:var(--muted);opacity:.35"></span>not chosen
+  </div>
+  <div class="result" id="d-out"></div>
+</div>
+
+<details>
+<summary>What is the demo doing, step by step?</summary>
+<ol>
+<li>Builds <code>n = round(hours × 2)</code> slots per window.</li>
+<li>Slides along the 16 slots and creates every possible window (<code>candidate_windows</code>).</li>
+<li>Drops any window that ends after the deadline, if you picked one.</li>
+<li>Sorts them by your goal (<code>rank</code>). "Balanced" scales price and carbon to 0–1 and adds them equally.</li>
+<li>Keeps the best, then up to two more that do not overlap (<code>pick_distinct</code>).</li>
+<li>Compares the best against "starting now" (the first window) and prints the saving.</li>
+</ol>
+</details>
+</section>
+
+<!-- ===================================================== -->
+<section id="appliances">
+<h2>8. <code>appliances.py</code></h2>
+<pre><code><span class="k">@dataclass</span>(frozen=True)
+<span class="k">class</span> Appliance:
+    name: str
+    kwh: float      <span class="c"># energy used per run</span>
+    hours: float    <span class="c"># how long one run takes</span></code></pre>
+<div class="tbl-wrap"><table>
+<tr><th>Key</th><th>Name</th><th>kWh per run</th><th>Hours</th></tr>
+<tr><td><code>washing-machine</code></td><td>Washing machine</td><td>0.9</td><td>2.0</td></tr>
+<tr><td><code>dishwasher</code></td><td>Dishwasher</td><td>1.1</td><td>2.0</td></tr>
+<tr><td><code>tumble-dryer</code></td><td>Tumble dryer</td><td>2.5</td><td>1.5</td></tr>
+<tr><td><code>ev</code></td><td>Electric car (3 hours at 7 kW)</td><td>21.0</td><td>3.0</td></tr>
+</table></div>
+<p>These are <b>rough typical figures</b>. Every model differs, so both the CLI (<code>--kwh</code>, <code>--hours</code>) and the web app (number boxes) let you override them. The dictionary keys double as the allowed values for the CLI's <code>--appliance</code> option, so adding an appliance means adding one line here.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="cli">
+<h2>9. <code>cli.py</code>: the terminal tool</h2>
+<p>Run with <code>python -m offpeak --postcode "SW1A 1AA" --appliance washing-machine</code>. The file <code>__main__.py</code> is what makes <code>python -m offpeak</code> work: it imports <code>main</code> and calls <code>sys.exit(main())</code>, so the return value becomes the process exit code.</p>
+
+<div class="tbl-wrap"><table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td><code>--postcode</code> (required)</td><td>Full UK postcode.</td></tr>
+<tr><td><code>--appliance</code></td><td><code>washing-machine</code> (default), <code>dishwasher</code>, <code>tumble-dryer</code>, <code>ev</code>.</td></tr>
+<tr><td><code>--kwh</code>, <code>--hours</code></td><td>Override the preset. Validated by <code>positive()</code>: must be above zero.</td></tr>
+<tr><td><code>--objective</code></td><td><code>price</code> (default), <code>carbon</code>, <code>balanced</code>.</td></tr>
+<tr><td><code>--finish-by HH:MM</code></td><td>UK time deadline. Validated by <code>hh_mm()</code>.</td></tr>
+<tr><td><code>--telegram</code></td><td>Also send the result to Telegram.</td></tr>
+</table></div>
+
+<h3>Flow of <code>main()</code></h3>
+<ol>
+<li>Parse arguments with <code>argparse</code>. Custom <code>type=</code> functions (<code>positive</code>, <code>hh_mm</code>) reject bad values with a clear message.</li>
+<li>Pick the preset, then apply overrides: <code>kwh = args.kwh or preset.kwh</code>. If you overrode anything, the display name includes your numbers.</li>
+<li>Normalise the postcode and call <code>fetch_all</code>, inside a <code>try</code> that catches <code>ValueError</code> and <code>DataSourceError</code>. On failure it prints <code>Error: …</code> to <b>stderr</b> and returns exit code 1.</li>
+<li>If <code>--finish-by 07:00</code> was given, <code>parse_finish_by</code> finds the <i>next</i> 07:00 in UK time (tomorrow if 07:00 has passed today), then converts to UTC.</li>
+<li>Build the plan. If there is none ("no suitable time"), print a hint and exit 1.</li>
+<li>Print <code>summary(...)</code>. If <code>--telegram</code>, import <code>notify</code> <i>lazily</i> (only then) and send. A failure there prints "Not sent to Telegram" and exits 1.</li>
+</ol>
+<div class="note"><b>Exit codes</b>0 means success and 1 means something went wrong. GitHub Actions uses this: if the daily job fails, the run shows red.</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="app">
+<h2>10. <code>app.py</code>: the web app</h2>
+<p><b>Streamlit</b> turns an ordinary Python script into a web page. There is no HTML, CSS, or JavaScript to write. <i>Every time the user changes a widget, Streamlit re-runs the whole script top to bottom.</i> That model explains most of the file.</p>
+
+<h3>Top to bottom</h3>
+<ol>
+<li><b>Page setup</b>: title "Offpeak", ⚡ icon, centred layout.</li>
+<li><b>Caching</b>:
+<pre><code><span class="k">@st.cache_data</span>(ttl=900, show_spinner="Fetching live prices and carbon forecast…")
+<span class="k">def</span> load(postcode: str):
+    <span class="k">return</span> fetch_all(postcode)</code></pre>
+Because the script re-runs on every click, without a cache it would hit both APIs every time you tweaked a number. <code>cache_data</code> remembers the result for the same postcode for <code>ttl=900</code> seconds (15 minutes). It is faster and kinder to the free APIs.</li>
+<li><b>Sidebar inputs</b>: postcode box, appliance dropdown, energy and run time number boxes, and a radio for the goal. Widget <code>key</code>s include the appliance name (e.g. <code>kwh-ev</code>), so switching appliance resets the numbers to that preset's defaults.</li>
+<li><b>Fetch and handle errors</b>: a bad postcode shows <code>st.error</code>, an API failure shows a friendly "try again in a minute", and <code>st.stop()</code> halts the script so later code does not run on missing data.</li>
+<li><b>Plan</b>: <code>make_plan(slots, hours, kwh, objective, now=now)</code>. If there is none, a warning explains why (usually: the run is longer than the data available late at night).</li>
+<li><b>Headline and metrics</b>: "Start at …", then three <code>st.metric</code> tiles: cost per run (with pounds saved), average price, and carbon (with % lower).</li>
+<li><b>Charts</b>: two Altair step-line charts (price and carbon), each with the recommended window shaded as a translucent rectangle.</li>
+<li><b>Honesty footer</b>: a caption explaining that savings only apply on a half-hourly tariff, that carbon is a forecast, and that appliance figures are estimates.</li>
+</ol>
+
+<div class="warn"><b>Do not switch the charts to DataFrames</b>Chart data is deliberately passed to Altair as <i>plain lists of dicts</i> (<code>alt.Data(values=rows)</code>). Using a pandas DataFrame makes Altair load <code>pyarrow</code>, which failed on the author's Windows machine because the project's file path was longer than Windows' 260-character limit.</div>
+
+<h3>How the chart is built</h3>
+<ul>
+<li><code>mark_line(interpolate="step-after")</code> draws a staircase, which is right because a price holds constant for the full half hour.</li>
+<li><code>shade + line(...)</code> layers two charts in Altair; the <code>+</code> operator overlays them on shared axes.</li>
+<li>Times are converted to UK local time first (<code>uk_iso</code>), so the axis shows what people see on their wall clock.</li>
+<li>Past slots are filtered out (<code>upcoming</code>) so the chart starts from now.</li>
+</ul>
+<div class="note"><b>Not in the web app (yet)</b>The CLI supports <code>--finish-by</code>, but the web app has no deadline input and does not call Telegram.</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="notify">
+<h2>11. <code>notify.py</code>: Telegram</h2>
+<p>A <b>Telegram bot</b> is just an HTTP endpoint. To send a message you POST JSON to <code>https://api.telegram.org/bot&lt;TOKEN&gt;/sendMessage</code> with a <code>chat_id</code> and <code>text</code>. No special library is needed, only <code>requests</code>.</p>
+
+<h3>Setup (done once by the author)</h3>
+<ol>
+<li>Message <b>@BotFather</b> in Telegram, send <code>/newbot</code>, copy the token.</li>
+<li>Message your new bot, then open <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> and copy <code>chat.id</code>.</li>
+<li>Put both values in environment variables: <code>OFFPEAK_TELEGRAM_TOKEN</code> and <code>OFFPEAK_TELEGRAM_CHAT_ID</code>.</li>
+</ol>
+
+<h3>Security details worth knowing</h3>
+<ul>
+<li><b>Secrets live in environment variables</b>, never in code. Anyone with the token can control the bot. <code>.env</code> is in <code>.gitignore</code>.</li>
+<li><b>The token appears in the URL</b>, and <code>requests</code> error messages include the URL. So on a network error, the code catches the exception and raises a new one with <code>from None</code> and a message that has <i>no URL</i>:
+<pre><code><span class="k">except</span> requests.RequestException <span class="k">as</span> exc:
+    <span class="k">raise</span> RuntimeError(f"Could not reach Telegram ({type(exc).__name__}).") <span class="k">from None</span></code></pre>
+<code>from None</code> also hides the original exception from the traceback. A test makes sure the word "SECRET" never appears in the error.</li>
+</ul>
+<div class="warn"><b>Not yet tested for real</b>The sending code is tested only with a fake <code>requests.post</code>. It still needs one real run with a real bot token.</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="trace">
+<h2>12. One request, start to end</h2>
+<p>Follow what happens for: <code>python -m offpeak --postcode "sw1a 1aa" --appliance washing-machine --objective price</code></p>
+
+<ol>
+<li><b><code>__main__.py</code></b> calls <code>main()</code>. <code>argparse</code> parses the flags.</li>
+<li><b>Preset</b>: washing machine → 0.9 kWh, 2 hours. No overrides, so the name stays "Washing machine".</li>
+<li><b>Postcode</b>: <code>"sw1a 1aa"</code> → <code>"SW1A 1AA"</code>.</li>
+<li><b><code>fetch_all</code></b>:
+  <ol type="a">
+    <li>Round now (say 12:10 UTC) down to 12:00.</li>
+    <li>Octopus grid-supply-points → <code>"_C"</code> → region <code>C</code> (London).</li>
+    <li><code>/products/</code> → newest Agile code.</li>
+    <li>Prices from 12:00 to 12:00 two days later → <code>{12:00: 21.3, 12:30: 20.9, …}</code>.</li>
+    <li>Carbon forecast for outward code <code>SW1A</code> → <code>("London", {12:00: 142, …})</code>.</li>
+  </ol></li>
+<li><b><code>merge</code></b> → sorted list of <code>Slot(start, price, carbon)</code>.</li>
+<li><b><code>make_plan</code></b>: <code>n = 4</code> slots per window. Build every 4-slot window, drop ones with gaps or missing prices, rank by average price, pick 3 non-overlapping.</li>
+<li><b><code>summary</code></b> turns the plan into text. It is printed and the process exits with code 0.</li>
+</ol>
+
+<h3>What the web app does differently</h3>
+<p>Same pipeline, but widgets provide the inputs, <code>load()</code> is cached for 15 minutes, and instead of text it renders metrics and charts. The planner code is <b>shared</b>, so the terminal and the web page can never disagree.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="tests">
+<h2>13. Tests</h2>
+<p><b>22 tests, all passing, none need the internet.</b> Run them with <code>.venv\Scripts\python -m pytest -q</code>.</p>
+
+<h3>How tests avoid the network</h3>
+<ul>
+<li><b>Synthetic data</b> (<code>test_planner.py</code>): a helper <code>slots_from([30, 30, 5, 6, 4, 7, 30, 30])</code> builds slots starting at a fixed time. We know exactly what the right answer should be.</li>
+<li><b>A fake <code>requests.post</code></b> (<code>test_notify.py</code>): pytest's <code>monkeypatch</code> temporarily swaps the real function for one that records its arguments and returns a pretend response. Nothing is ever sent.</li>
+</ul>
+
+<h3>What each test proves</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Test</th><th>Behaviour it locks in</th></tr>
+<tr><td><code>picks_cheapest_two_hour_window</code></td><td>The basic job works: cheapest 4 slots in a row.</td></tr>
+<tr><td><code>carbon_objective_can_differ_from_price</code></td><td>Price and carbon goals can recommend different times.</td></tr>
+<tr><td><code>balanced_prefers_good_on_both</code></td><td>Balanced picks the slot that is decent at both.</td></tr>
+<tr><td><code>windows_skip_gaps_in_data</code></td><td>A window never spans a missing half hour.</td></tr>
+<tr><td><code>missing_price_is_ignored_for_carbon_only</code></td><td>Missing prices block a price plan but not a carbon plan.</td></tr>
+<tr><td><code>finish_by_limits_windows</code></td><td>The deadline excludes later windows.</td></tr>
+<tr><td><code>now_mid_slot_counts_current_slot</code></td><td>At 12:10 the 12:00 slot counts as "now".</td></tr>
+<tr><td><code>negative_prices_say_you_get_paid</code></td><td>Wording for negative prices.</td></tr>
+<tr><td><code>carbon_plan_without_prices_says_not_published</code></td><td>Honest message when prices are unknown.</td></tr>
+<tr><td><code>tiny_saving_is_not_reported</code></td><td>No "Saves 0p".</td></tr>
+<tr><td><code>alternatives_do_not_overlap_best</code></td><td>Suggested alternatives are genuinely different.</td></tr>
+<tr><td><code>no_plan_when_run_is_too_long</code></td><td>Returns <code>None</code> instead of crashing.</td></tr>
+<tr><td><code>merge_orders_and_combines</code></td><td>Sorted output, <code>None</code> where a source has no value.</td></tr>
+<tr><td><code>postcode_normalising</code> (×3), <code>bad_postcode_rejected</code>, <code>outward_code</code></td><td>Postcode cleaning and validation.</td></tr>
+<tr><td>notify: <code>missing_settings…</code>, <code>sends_text_to_chat</code>, <code>rejected_message_raises</code>, <code>network_error_does_not_leak_token</code></td><td>Clear errors, correct request, and the token never leaks.</td></tr>
+</table></div>
+
+<h3>Useful pytest ideas to know</h3>
+<ul>
+<li><code>assert</code>: a test passes if no assertion fails.</li>
+<li><code>pytest.approx(5.5)</code>: compares floats with a small tolerance, because <code>0.1 + 0.2 != 0.3</code> in floating point.</li>
+<li><code>@pytest.mark.parametrize</code>: runs one test function with several inputs.</li>
+<li><code>pytest.raises(ValueError)</code>: asserts that an error <i>is</i> raised.</li>
+<li><code>@pytest.fixture</code> and <code>monkeypatch</code>: set-up helpers and temporary replacements.</li>
+</ul>
+<p class="note"><b>Project rule</b>Every behaviour change needs a test, and <code>planner.py</code> must stay free of network calls so this stays easy.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="automation">
+<h2>14. GitHub Actions: automation</h2>
+<p><b>GitHub Actions</b> runs your code on GitHub's servers when something happens. The instructions are YAML files in <code>.github/workflows/</code>.</p>
+
+<div class="grid2">
+<div class="card"><b><code>tests.yml</code>: "Tests"</b>
+<ul><li><b>When:</b> every push and pull request</li>
+<li><b>Steps:</b> check out code → install Python 3.13 → <code>pip install -r requirements.txt</code> → <code>python -m pytest -q</code></li>
+<li><b>Why:</b> a green tick proves the tests pass on a clean machine, not just yours</li></ul></div>
+<div class="card"><b><code>daily-telegram.yml</code>: "Daily Telegram"</b>
+<ul><li><b>When:</b> cron <code>0 17 * * *</code> (17:00 UTC daily) plus a manual "Run workflow" button</li>
+<li><b>Why 17:00 UTC:</b> that is 6pm in summer and 5pm in winter, after Octopus publishes tomorrow's prices</li>
+<li><b>Steps:</b> same set-up, then run the CLI with <code>--telegram</code></li></ul></div>
+</div>
+
+<h3>Where the secrets and settings live</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Name</th><th>Kind</th><th>Purpose</th></tr>
+<tr><td><code>OFFPEAK_TELEGRAM_TOKEN</code></td><td>Secret</td><td>The bot's password. Hidden in logs.</td></tr>
+<tr><td><code>OFFPEAK_TELEGRAM_CHAT_ID</code></td><td>Secret</td><td>Which chat to message.</td></tr>
+<tr><td><code>OFFPEAK_POSTCODE</code></td><td>Variable</td><td>Whose postcode to plan for.</td></tr>
+<tr><td><code>OFFPEAK_APPLIANCE</code></td><td>Variable (optional)</td><td>Defaults to <code>washing-machine</code>.</td></tr>
+</table></div>
+<p>They are set under <b>Settings → Secrets and variables → Actions</b> in the repository, then read in the workflow as <code>${{ secrets.NAME }}</code> / <code>${{ vars.NAME }}</code> and passed to the program as environment variables. <code>PYTHONIOENCODING: utf-8</code> stops Unicode symbols (like "·" and "£") crashing the output.</p>
+<div class="warn"><b>Status</b>Both workflows are written but have <b>not yet been run on GitHub</b>, because the project has not been pushed yet.</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="python">
+<h2>15. Python features used (and where)</h2>
+<p>If you know basic Python, these are the "next level" ideas this project uses. Each is small, and each shows up in a real place.</p>
+
+<div class="tbl-wrap"><table>
+<tr><th>Feature</th><th>What it is</th><th>Example in the project</th></tr>
+<tr><td><b>Dataclasses</b></td><td>A class that is mostly data. Python writes <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> for you.</td><td><code>Slot</code>, <code>Window</code>, <code>Plan</code>, <code>Appliance</code></td></tr>
+<tr><td><b><code>frozen=True</code></b></td><td>Instances cannot be changed after creation.</td><td>All the dataclasses</td></tr>
+<tr><td><b>Type hints</b></td><td>Labels like <code>price: float | None</code>. Not enforced at runtime; they document intent and help editors.</td><td>Everywhere</td></tr>
+<tr><td><b><code>from __future__ import annotations</code></b></td><td>Lets newer hint syntax (<code>X | None</code>) work on older Pythons.</td><td>Top of <code>planner.py</code>, <code>sources.py</code>, <code>cli.py</code></td></tr>
+<tr><td><b><code>@property</code></b></td><td>A method you read like an attribute (<code>w.avg_price</code> with no brackets).</td><td><code>Window.start</code>, <code>.end</code>, <code>.avg_price</code></td></tr>
+<tr><td><b>Dict / set operations</b></td><td><code>set(a) | set(b)</code> is the union of keys. <code>d.get(k)</code> returns <code>None</code> if missing.</td><td><code>merge()</code></td></tr>
+<tr><td><b>List and dict comprehensions</b></td><td>Build a collection in one line.</td><td><code>{_parse(r["valid_from"]): float(...) for r in ...}</code></td></tr>
+<tr><td><b><code>zip(run, run[1:])</code></b></td><td>Pairs each item with the next one.</td><td>Gap check in <code>candidate_windows</code></td></tr>
+<tr><td><b><code>any(...)</code> / <code>all(...)</code></b></td><td>True if any / every item meets a condition.</td><td>Checks for missing data and overlap</td></tr>
+<tr><td><b><code>sorted(..., key=...)</code></b></td><td>Sort by a computed value.</td><td><code>rank()</code> with <code>key=lambda w: w.avg_price</code></td></tr>
+<tr><td><b><code>lambda</code></b></td><td>A tiny anonymous function.</td><td>Sort keys, Streamlit <code>format_func</code></td></tr>
+<tr><td><b><code>next(gen, default)</code></b></td><td>First matching item, or a default.</td><td>Finding the "start now" window</td></tr>
+<tr><td><b>Nested functions</b></td><td>A helper defined inside another function.</td><td><code>scaled()</code> inside <code>rank()</code></td></tr>
+<tr><td><b><code>timedelta</code> and <code>%</code></b></td><td>Durations can be added, compared, and divided with remainder.</td><td>Rounding to the half hour</td></tr>
+<tr><td><b><code>zoneinfo.ZoneInfo</code></b></td><td>Real time zones that know about daylight saving.</td><td><code>UK = ZoneInfo("Europe/London")</code></td></tr>
+<tr><td><b>Regular expressions</b></td><td>Pattern matching on text.</td><td><code>POSTCODE_RE</code>, whitespace stripping</td></tr>
+<tr><td><b>Custom exceptions</b></td><td>Your own error types.</td><td><code>DataSourceError(RuntimeError)</code></td></tr>
+<tr><td><b><code>raise … from</code></b></td><td><code>from exc</code> chains errors. <code>from None</code> hides the cause.</td><td><code>_get()</code>, <code>send_telegram()</code></td></tr>
+<tr><td><b><code>argparse</code></b></td><td>Standard-library command-line parsing, with custom <code>type=</code> validators.</td><td><code>cli.py</code></td></tr>
+<tr><td><b>Environment variables</b></td><td>Settings kept outside the code. <code>os.environ.get("NAME")</code>.</td><td><code>notify.py</code></td></tr>
+<tr><td><b>Exit codes</b></td><td><code>sys.exit(0)</code> = success, non-zero = failure.</td><td><code>main()</code> returns 0 or 1</td></tr>
+<tr><td><b>Lazy import</b></td><td>Import inside a function, only when needed.</td><td><code>from .notify import send_telegram</code> inside <code>main()</code></td></tr>
+<tr><td><b>Relative imports</b></td><td><code>from .planner import …</code>: the dot means "this package".</td><td>Inside <code>offpeak/</code></td></tr>
+<tr><td><b><code>__main__.py</code></b></td><td>The file run by <code>python -m package</code>.</td><td><code>offpeak/__main__.py</code></td></tr>
+<tr><td><b>Docstrings</b></td><td>The string right under a <code>def</code> that explains it.</td><td>Every function</td></tr>
+<tr><td><b>f-strings and format specs</b></td><td><code>f"{x:.1f}"</code> is one decimal place; <code>{x:.0f}</code> is none.</td><td><code>summary()</code></td></tr>
+</table></div>
+
+<details>
+<summary>Worked example: reading <code>pick_distinct</code></summary>
+<pre><code><span class="k">def</span> pick_distinct(ranked, k=3):
+    chosen = []
+    <span class="k">for</span> w <span class="k">in</span> ranked:                                   <span class="c"># best first</span>
+        <span class="k">if</span> all(w.end &lt;= c.start <span class="k">or</span> w.start &gt;= c.end <span class="k">for</span> c <span class="k">in</span> chosen):
+            chosen.append(w)                           <span class="c"># no overlap with anything kept</span>
+        <span class="k">if</span> len(chosen) == k:
+            <span class="k">break</span>
+    <span class="k">return</span> chosen</code></pre>
+<p>Two windows do not overlap if one ends before the other starts. <code>all(...)</code> checks that for every window already chosen. For the first window <code>chosen</code> is empty, and <code>all([])</code> is <code>True</code>, so the best window is always kept.</p>
+</details>
+</section>
+
+<!-- ===================================================== -->
+<section id="decisions">
+<h2>16. Design decisions &amp; bugs fixed</h2>
+
+<h3>Conventions that shape every file</h3>
+<ul>
+<li><b>UTC inside, UK time outside.</b> Never naive datetimes, so BST/GMT changes cannot corrupt the maths.</li>
+<li><b>Slots are exactly 30 minutes</b>, windows must be contiguous, and a window must have every value its objective needs.</li>
+<li><b>Network code in one file.</b> Everything else is testable offline.</li>
+<li><b>Plain-English output</b> in pence and pounds, using UK time.</li>
+<li><b>Be honest.</b> Savings only apply on half-hourly tariffs; carbon advice applies to everyone.</li>
+<li><b>Keep it explainable.</b> The author must be able to explain every line.</li>
+</ul>
+
+<h3>Problems hit during development (and the fix)</h3>
+<p>These make strong "tell me about a problem you solved" interview stories.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td><code>CERTIFICATE_VERIFY_FAILED</code> on every request</td><td><code>requests</code> uses its own certificate list; inspected networks break that.</td><td>Added <code>truststore</code> to use the Windows store.</td></tr>
+<tr><td>Charts crashed: "DLL load failed … filename too long"</td><td>Altair loaded <code>pyarrow</code> from a path over Windows' 260-character limit.</td><td>Pass chart data as plain lists, not DataFrames.</td></tr>
+<tr><td>Crash on <code>--telegram</code> without a token</td><td>Error not caught.</td><td>Catch it and print a clear message.</td></tr>
+<tr><td><code>--finish-by 7am</code> or <code>--kwh -2</code> crashed or gave nonsense</td><td>No input validation.</td><td><code>hh_mm()</code> and <code>positive()</code> validators.</td></tr>
+<tr><td>Output said "Saves 0p"</td><td>Tiny savings rounded to zero.</td><td>Hide savings under 0.5p.</td></tr>
+<tr><td>Cost silently missing after the published prices end</td><td>Not handled.</td><td>Print "price not published yet".</td></tr>
+<tr><td>Custom <code>--kwh</code> still showed the preset's name</td><td>Label never updated.</td><td>Label includes custom values.</td></tr>
+<tr><td>A Telegram network error would print the bot token</td><td>The error message includes the URL, which contains the token.</td><td>Replace it with a URL-free message; a test checks.</td></tr>
+</table></div>
+
+<h3>Choices you might be asked to justify</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Choice</th><th>Reason</th></tr>
+<tr><td>Streamlit, not Flask/Django</td><td>A working web app in about 110 lines of Python, with no front-end code. Right size for a portfolio project.</td></tr>
+<tr><td>Plain <code>requests</code> for Telegram, not a bot library</td><td>One POST request. Fewer dependencies, and easy to explain.</td></tr>
+<tr><td>Try every window (brute force)</td><td>There are at most ~96 slots, so checking every window is instant. A smarter algorithm would be more code for no benefit.</td></tr>
+<tr><td>Average price across the window</td><td>Assumes energy use is spread evenly. Simple and fair for an estimate. Real appliances have peaks (e.g. the heating phase), which the code does not model.</td></tr>
+<tr><td><code>balanced</code> = equal weights after 0–1 scaling</td><td>Needs no tuning and is easy to explain. A weight slider could be added later.</td></tr>
+<tr><td>Fall back to a default Agile product</td><td>The app should still work if the product list is unavailable.</td></tr>
+</table></div>
+</section>
+
+<!-- ===================================================== -->
+<section id="limits">
+<h2>17. Limits &amp; honesty</h2>
+<p>The project states its limits openly. That is a feature, not a flaw.</p>
+<ul>
+<li><b>Money savings only apply to Agile Octopus</b> (or a similar half-hourly tariff). On a normal fixed-rate tariff, a kWh costs the same at any time. The carbon advice helps everyone.</li>
+<li><b>Tomorrow's prices appear around 4pm UK time.</b> Late at night, the horizon is only a few hours. Carbon forecasts reach 48 hours ahead.</li>
+<li><b>Great Britain only.</b> Northern Ireland has a separate grid and neither API covers it.</li>
+<li><b>Appliance energy figures are estimates.</b> Users can override them.</li>
+<li><b>Carbon figures are forecasts</b>, not measurements.</li>
+<li><b>The "even spread" assumption.</b> Cost is average price × kWh, as if the appliance used power evenly throughout the run.</li>
+<li><b>Postcode check is shape-only</b> until Octopus confirms a region exists.</li>
+</ul>
+</section>
+
+<!-- ===================================================== -->
+<section id="status">
+<h2>18. Status &amp; next steps</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Part</th><th>Status</th></tr>
+<tr><td>Data clients (Octopus + Carbon Intensity)</td><td><span class="pill">Working</span> live, no API key</td></tr>
+<tr><td>Planner (price / carbon / balanced)</td><td><span class="pill">Working</span></td></tr>
+<tr><td>Command line, all options</td><td><span class="pill">Working</span> tested with live data</td></tr>
+<tr><td>Streamlit web app</td><td><span class="pill">Working</span> tested in a browser</td></tr>
+<tr><td>Automated tests</td><td><span class="pill">22 passing</span></td></tr>
+<tr><td>Telegram sending</td><td><span class="pill warn">Needs a real test</span> only tested with a fake</td></tr>
+<tr><td>Daily GitHub workflow</td><td><span class="pill warn">Not run yet</span> needs secrets</td></tr>
+<tr><td>Public deployment</td><td><span class="pill warn">Not done</span> needs the author's accounts</td></tr>
+<tr><td>Real users + savings tracking</td><td><span class="pill warn">Not started</span></td></tr>
+</table></div>
+
+<h3>Roadmap, in order</h3>
+<ol>
+<li>Run it on the author's machine (follow the README).</li>
+<li>Push to GitHub and check the <b>Tests</b> workflow goes green.</li>
+<li>Deploy the Streamlit app (Streamlit Community Cloud is easiest; AWS is more work but looks good for Amazon). Add the link and a screenshot (<code>docs/screenshot.png</code>) to the README.</li>
+<li>Create the Telegram bot, add the secrets and variables, trigger "Daily Telegram" manually.</li>
+<li>Get 3–5 real users (ideally someone on Agile Octopus or with an EV). Record feedback and what changed because of it.</li>
+<li>Track savings so the CV can say "users saved £X/month".</li>
+<li>Optional: an MCP server so AI assistants can call the planner.</li>
+</ol>
+</section>
+
+<!-- ===================================================== -->
+<section id="interview">
+<h2>19. Interview Q&amp;A</h2>
+<p>Click a question to see a short answer you could build on.</p>
+
+<details><summary>What does your project do, in two sentences?</summary>
+<p>Electricity prices and carbon intensity in Great Britain change every half hour. Offpeak takes a postcode and an appliance, pulls live data from two public APIs, and tells you the cheapest or greenest time to run it. It works as a web app, a command-line tool, and a daily Telegram message.</p></details>
+
+<details><summary>How does the algorithm work?</summary>
+<p>I merge price and carbon into 30-minute slots. For an appliance that runs <i>n</i> half hours, I build every window of <i>n</i> consecutive slots, throw out windows with gaps or missing data, and rank by average price, average carbon, or a 50/50 blend after scaling both to 0–1. I show the best, plus two non-overlapping alternatives. It is brute force, which is fine because there are under a hundred slots.</p></details>
+
+<details><summary>Why did you separate <code>sources.py</code> from <code>planner.py</code>?</summary>
+<p>So the logic can be tested without the network. All the tests use made-up slots and run in milliseconds. If the API changes shape, only <code>sources.py</code> needs fixing.</p></details>
+
+<details><summary>How do you handle time zones and daylight saving?</summary>
+<p>Everything internal is timezone-aware UTC. I convert to <code>Europe/London</code> only when displaying. For <code>--finish-by 07:00</code>, I build 07:00 in UK time and convert it to UTC, so it is correct across the BST/GMT switch.</p></details>
+
+<details><summary>What was the hardest bug?</summary>
+<p>Two good options: (1) SSL certificate failures on the school network, fixed with <code>truststore</code> so Python uses the OS certificate store; (2) chart crashes caused by a DLL path exceeding Windows' 260-character limit when Altair loaded <code>pyarrow</code>, fixed by passing plain lists instead of DataFrames.</p></details>
+
+<details><summary>How do you keep the Telegram token safe?</summary>
+<p>It is only ever in environment variables (GitHub Actions secrets in production), never in code. Because the token is part of the request URL, I also stop network errors from printing the URL, and a test proves the token never appears in an error message.</p></details>
+
+<details><summary>How did you test it?</summary>
+<p>22 pytest tests with synthetic data cover the planner (cheapest window, gaps, deadlines, negative prices, overlap rules) and Telegram (with a fake <code>requests.post</code>). A GitHub Action runs them on every push. I also ran the CLI and web app against live data.</p></details>
+
+<details><summary>What are the limitations?</summary>
+<p>Savings need a half-hourly tariff; prices for tomorrow only appear at about 4pm; appliance energy numbers are estimates; carbon is a forecast; and it covers Great Britain only. I assume even energy use through a run, which a real heating cycle does not follow exactly.</p></details>
+
+<details><summary>What would you add next?</summary>
+<p>Real deployment and user feedback first. Then a deadline input and Telegram button in the web app, a weight slider for "balanced", tracking real savings per user, and maybe an MCP server so AI assistants can ask the planner directly.</p></details>
+
+<details><summary>Why Streamlit?</summary>
+<p>It gives a usable web app from plain Python, so I could spend my time on the logic and the data rather than front-end code. For a small tool with a few inputs and two charts, that is the right trade.</p></details>
+</section>
+
+<!-- ===================================================== -->
+<section id="glossary">
+<h2>20. Glossary</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Agile Octopus</td><td>A UK electricity tariff whose unit price changes every half hour.</td></tr>
+<tr><td>API</td><td>A way for programs to ask other programs for data, usually over HTTP, returning JSON.</td></tr>
+<tr><td>BST / GMT</td><td>British Summer Time (UTC+1) / Greenwich Mean Time (UTC+0).</td></tr>
+<tr><td>Cache</td><td>A saved copy of an earlier answer, reused to avoid repeating slow work.</td></tr>
+<tr><td>Carbon intensity</td><td>Grams of CO₂ per kWh of electricity generated, at a given moment.</td></tr>
+<tr><td>CI</td><td>Continuous integration: tests run automatically on every push.</td></tr>
+<tr><td>cron</td><td>A schedule format. <code>0 17 * * *</code> = minute 0, hour 17, every day.</td></tr>
+<tr><td>Dataclass</td><td>A Python class that mainly holds data, with boilerplate generated for you.</td></tr>
+<tr><td>Environment variable</td><td>A named setting held by the operating system, outside your code.</td></tr>
+<tr><td>Exit code</td><td>A number a program returns to the OS: 0 = fine, anything else = failure.</td></tr>
+<tr><td>Fixture / monkeypatch</td><td>pytest tools for set-up and for temporarily replacing real code with a fake.</td></tr>
+<tr><td>Half-hourly tariff</td><td>A tariff with a different price for each 30-minute period.</td></tr>
+<tr><td>JSON</td><td>Text format for data: <code>{"price": 12.3}</code>. Maps neatly onto Python dicts and lists.</td></tr>
+<tr><td>kWh</td><td>Kilowatt-hour: the unit electricity is bought in.</td></tr>
+<tr><td>Naive vs aware datetime</td><td>A datetime without / with a timezone attached. This project only uses aware ones.</td></tr>
+<tr><td>Outward code</td><td>The first half of a UK postcode (<code>SW1A</code> in <code>SW1A 1AA</code>).</td></tr>
+<tr><td>Pure function</td><td>Output depends only on input, with no side effects like network or file access.</td></tr>
+<tr><td>Region letter</td><td>A–P letter identifying one of Great Britain's electricity distribution regions.</td></tr>
+<tr><td>Slot</td><td>One 30-minute period of data.</td></tr>
+<tr><td>Streamlit</td><td>A Python library that turns a script into a web app.</td></tr>
+<tr><td>Timeout</td><td>The maximum time to wait for a response before giving up (15 s here).</td></tr>
+<tr><td>TTL</td><td>Time to live: how long a cached value is kept (900 s = 15 min).</td></tr>
+<tr><td>UTC</td><td>The world's reference time, with no daylight saving.</td></tr>
+<tr><td>Virtual environment (<code>.venv</code>)</td><td>A private folder of packages for one project, so projects do not clash.</td></tr>
+<tr><td>Window</td><td>A run of consecutive slots long enough for one appliance cycle.</td></tr>
+</table></div>
+</section>
+
+<!-- ===================================================== -->
+<section id="cheatsheet">
+<h2>21. Command cheat sheet</h2>
+<p>All from the project root in PowerShell on Windows.</p>
+<pre><code><span class="c"># one-time setup</span>
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+
+<span class="c"># run the tests (no network needed)</span>
+.venv\Scripts\python -m pytest -q
+
+<span class="c"># command line</span>
+.venv\Scripts\python -m offpeak --postcode "SW1A 1AA" --appliance washing-machine
+.venv\Scripts\python -m offpeak --postcode "M1 1AE" --appliance ev --objective carbon --finish-by 07:00
+.venv\Scripts\python -m offpeak --postcode "SW1A 1AA" --kwh 1.4 --hours 2.5 --objective balanced
+
+<span class="c"># web app</span>
+.venv\Scripts\streamlit run app.py
+
+<span class="c"># send to Telegram (after setting the two environment variables)</span>
+$env:OFFPEAK_TELEGRAM_TOKEN = "your-token"
+$env:OFFPEAK_TELEGRAM_CHAT_ID = "your-chat-id"
+.venv\Scripts\python -m offpeak --postcode "SW1A 1AA" --telegram
+
+<span class="c"># if symbols print as junk in a Windows terminal</span>
+$env:PYTHONIOENCODING = "utf-8"</code></pre>
+
+<h3>If something goes wrong</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Symptom</th><th>Likely cause</th></tr>
+<tr><td><code>'xyz' doesn't look like a full UK postcode</code></td><td>Partial postcode like <code>SW1A</code>. Use the full thing.</td></tr>
+<tr><td><code>No electricity region found</code></td><td>Postcode is well-formed but not real, or is in Northern Ireland.</td></tr>
+<tr><td><code>Couldn't fetch …</code> / "Live data is unavailable"</td><td>No internet, or an API is down. Wait and retry.</td></tr>
+<tr><td><code>No suitable time found</code></td><td>The run is longer than the data available, or <code>--finish-by</code> is too tight. Try a shorter run or a later deadline.</td></tr>
+<tr><td>"price not published yet"</td><td>The best window is after the last known price. Check again after about 4pm.</td></tr>
+<tr><td>SSL / certificate error</td><td>Is <code>truststore</code> installed? <code>pip install -r requirements.txt</code>.</td></tr>
+<tr><td>Not sent to Telegram</td><td>The two environment variables are missing or wrong.</td></tr>
+</table></div>
+</section>
+
+<footer style="color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px">
+  Built from the Offpeak source code in this repository. Figures in the demo and sample output are illustrative.
+</footer>
+
+</main>
+</div>
+
+<script>
+/* A small JavaScript port of planner.py (candidate_windows, rank, pick_distinct)
+   running on made-up data, so readers can see the algorithm work. */
+(function () {
+  const labels = [];
+  for (let i = 0; i < 16; i++) {                       // 22:00 ... 05:30
+    const mins = (22 * 60 + i * 30) % 1440;
+    labels.push(String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0"));
+  }
+  const price  = [29, 28, 26, 22, 17, 11, 7, 5, -2, -4, 3, 9, 15, 21, 26, 30];
+  const carbon = [210, 205, 190, 150, 120, 95, 80, 78, 110, 140, 170, 190, 220, 240, 250, 260];
+  const SLOTS = 16;
+
+  const $ = id => document.getElementById(id);
+
+  function windows(n, deadlineSlots) {
+    const out = [];
+    for (let i = 0; i + n <= SLOTS; i++) {
+      if (deadlineSlots && i + n > deadlineSlots) continue;
+      const idx = [...Array(n).keys()].map(k => i + k);
+      out.push({
+        i, n,
+        p: idx.reduce((a, k) => a + price[k], 0) / n,
+        c: idx.reduce((a, k) => a + carbon[k], 0) / n
+      });
+    }
+    return out;
+  }
+  function scaled(vals) {
+    const lo = Math.min(...vals), hi = Math.max(...vals);
+    return vals.map(v => hi === lo ? 0 : (v - lo) / (hi - lo));
+  }
+  function rank(ws, obj) {
+    if (obj === "price") return [...ws].sort((a, b) => a.p - b.p);
+    if (obj === "carbon") return [...ws].sort((a, b) => a.c - b.c);
+    const sp = scaled(ws.map(w => w.p)), sc = scaled(ws.map(w => w.c));
+    ws.forEach((w, k) => w.score = 0.5 * sp[k] + 0.5 * sc[k]);
+    return [...ws].sort((a, b) => a.score - b.score);
+  }
+  function distinct(ranked, k) {
+    const chosen = [];
+    for (const w of ranked) {
+      if (chosen.every(c => w.i + w.n <= c.i || w.i >= c.i + c.n)) chosen.push(w);
+      if (chosen.length === k) break;
+    }
+    return chosen;
+  }
+  function describeCost(p) {
+    if (p < 0) return "you get paid about " + Math.abs(p).toFixed(0) + "p";
+    if (p >= 100) return "about £" + (p / 100).toFixed(2);
+    return "about " + p.toFixed(0) + "p";
+  }
+
+  function render() {
+    const [kwh, hours] = $("d-app").value.split(",").map(Number);
+    const obj = document.querySelector('input[name=obj]:checked').value;
+    const deadline = Number($("d-fin").value) || 0;
+    const deadlineSlots = deadline;                        // 8 slots after 22:00 = 02:00, 12 = 04:00
+    const n = Math.max(1, Math.round(hours * 2));
+    const ws = windows(n, deadlineSlots);
+    const svg = $("d-svg"), out = $("d-out");
+    if (!ws.length) {
+      svg.innerHTML = ""; out.textContent = "No suitable time found. Try a shorter run or a later deadline."; return;
+    }
+    const ranked = rank(ws, obj);
+    const top = distinct(ranked, 3);
+    const best = top[0], worst = ranked[ranked.length - 1], now = ws.find(w => w.i === 0);
+
+    const role = new Array(SLOTS).fill(0);                 // 0 none, 1 alt, 2 best
+    top.slice(1).forEach(w => { for (let k = 0; k < w.n; k++) role[w.i + k] = 1; });
+    for (let k = 0; k < best.n; k++) role[best.i + k] = 2;
+
+    const W = 640, left = 44, plotW = W - left - 8, bw = plotW / SLOTS;
+    function chart(vals, top0, h, lo, hi, color, title, unit) {
+      let s = `<text x="${left}" y="${top0 - 6}" font-size="12" fill="var(--muted)">${title}</text>`;
+      const y = v => top0 + h - ((v - lo) / (hi - lo)) * h;
+      const zero = y(Math.max(0, lo));
+      s += `<line x1="${left}" x2="${W - 8}" y1="${zero}" y2="${zero}" stroke="var(--line)"/>`;
+      s += `<text x="${left - 6}" y="${y(hi) + 4}" font-size="10" text-anchor="end" fill="var(--muted)">${hi}</text>`;
+      s += `<text x="${left - 6}" y="${y(lo) + 4}" font-size="10" text-anchor="end" fill="var(--muted)">${lo}</text>`;
+      vals.forEach((v, k) => {
+        const x = left + k * bw + 1, yy = y(v);
+        const barTop = Math.min(yy, zero), barH = Math.max(1, Math.abs(zero - yy));
+        const fill = role[k] === 2 ? "var(--good)" : role[k] === 1 ? color : "var(--muted)";
+        const op = role[k] === 2 ? 1 : role[k] === 1 ? 0.45 : 0.3;
+        s += `<rect x="${x}" y="${barTop}" width="${bw - 2}" height="${barH}" rx="2" fill="${fill}" opacity="${op}"><title>${labels[k]}: ${v} ${unit}</title></rect>`;
+      });
+      return s;
+    }
+    let s = chart(price, 24, 110, -5, 30, "var(--price)", "Price (p/kWh)", "p/kWh");
+    s += chart(carbon, 190, 90, 0, 270, "var(--carbon)", "Carbon (gCO2/kWh)", "g/kWh");
+    labels.forEach((l, k) => {
+      if (k % 2 === 0) s += `<text x="${left + k * bw + bw / 2}" y="318" font-size="10" text-anchor="middle" fill="var(--muted)">${l}</text>`;
+    });
+    svg.innerHTML = s;
+
+    const endLabel = i => { const mins = (22 * 60 + i * 30) % 1440; return String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0"); };
+    const cost = w => w.p * kwh;
+    let text = `Best start: ${labels[best.i]}, finish ${endLabel(best.i + best.n)}\n` +
+      `${best.p.toFixed(1)}p/kWh, ${describeCost(cost(best))} per run · ${best.c.toFixed(0)} gCO2/kWh`;
+    const cmp = now.i !== best.i ? now : worst;
+    const label = cmp === now ? "starting now (22:00)" : "the worst time";
+    if (cmp.i !== best.i) {
+      const saved = cost(cmp) - cost(best);
+      if (saved >= 0.5) text += `\nSaves ${saved.toFixed(0)}p compared with ${label}`;
+      if (cmp.c > 0 && cmp.c > best.c) text += `\n${((cmp.c - best.c) / cmp.c * 100).toFixed(0)}% lower carbon than ${label}`;
+    }
+    if (top.length > 1) text += `\nOther good start times: ${top.slice(1).map(w => labels[w.i]).join(", ")}`;
+    out.textContent = text;
+  }
+  ["d-app", "d-fin"].forEach(id => $(id).addEventListener("change", render));
+  document.querySelectorAll('input[name=obj]').forEach(r => r.addEventListener("change", render));
+  render();
+})();
+</script>
+</body>
+</html>

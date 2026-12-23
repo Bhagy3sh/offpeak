@@ -27,9 +27,10 @@ If output with symbols fails in a Windows terminal, set `PYTHONIOENCODING=utf-8`
 - `offpeak/planner.py`: pure logic, no network. `Slot` (one half hour), `Window` (a run of slots), `merge`, `candidate_windows`, `rank`, `make_plan`, `summary`.
 - `offpeak/appliances.py`: appliance presets (energy per run, run time). These are rough estimates and users can override them.
 - `offpeak/cli.py` / `__main__.py`: command line entry point.
+- `offpeak/reminder.py`: builds a calendar reminder (.ics) for the best start time. Pure logic.
 - `offpeak/notify.py`: sends the summary via the Telegram Bot API using plain `requests`.
-- `app.py`: Streamlit web app with Altair charts. Caches API data for 15 minutes.
-- `tests/test_planner.py`: pytest tests using synthetic slots. `tests/test_notify.py`: Telegram tests with a fake `requests.post`.
+- `app.py`: Streamlit web app with a dark "energy" theme (CSS in the `CSS` string, colours in `.streamlit/config.toml`) and Altair charts. Caches API data for 15 minutes. Designed around BJ Fogg's B=MAP model: ability (two taps, postcode and appliance remembered in the URL, delay-start advice), motivation ("right now" signal, yearly estimate), prompt (calendar reminder), celebration ("I've set it" button). Keep yearly figures labelled as estimates.
+- `tests/test_planner.py`: pytest tests using synthetic slots. `tests/test_ui_helpers.py`: day labels, countdown, price level and .ics tests. `tests/test_notify.py`: Telegram tests with a fake `requests.post`.
 - `.github/workflows/`: `tests.yml` runs pytest on push; `daily-telegram.yml` sends the plan at 17:00 UTC using repo secrets/variables.
 - `README.md`: public project description.
 
@@ -54,7 +55,7 @@ If output with symbols fails in a Windows terminal, set `PYTHONIOENCODING=utf-8`
 
 ## Status and next steps
 
-Done: data clients, planner, CLI (all options tested live), Streamlit app (tested in a browser), Telegram sending code (tested with a fake, not yet with a real token), README, GitHub Actions workflows (not yet run on GitHub), 22 passing tests. See `REMAINING_BLOCKERS.md` for what needs the author's accounts or input.
+Done: data clients, planner, CLI (all options tested live), Streamlit app (tested in a browser), Telegram sending code (tested with a fake, not yet with a real token), README, GitHub Actions workflows (not yet run on GitHub), 36 passing tests. See `REMAINING_BLOCKERS.md` for what needs the author's accounts or input.
 
 Charts in `app.py` pass data to Altair as plain lists on purpose: DataFrames make Altair load `pyarrow`, which failed on Windows with a too-long path. Don't switch back to DataFrames.
 

@@ -144,6 +144,40 @@ def uk_time(dt: datetime, with_day: bool = False) -> str:
     return local.strftime("%a %H:%M" if with_day else "%H:%M")
 
 
+def day_label(dt: datetime, now: datetime) -> str:
+    """'Today', 'Tomorrow' or the weekday, judged by the UK calendar date."""
+    days = (dt.astimezone(UK).date() - now.astimezone(UK).date()).days
+    if days == 0:
+        return "Today"
+    if days == 1:
+        return "Tomorrow"
+    return dt.astimezone(UK).strftime("%A")
+
+
+def countdown(start: datetime, now: datetime) -> str:
+    """How long until `start`, e.g. 'in 3h 20m'. 'now' if it has begun."""
+    minutes = round((start - now).total_seconds() / 60)
+    if minutes <= 0:
+        return "now"
+    hours, mins = divmod(minutes, 60)
+    if hours == 0:
+        return f"in {mins}m"
+    return f"in {hours}h" if mins == 0 else f"in {hours}h {mins}m"
+
+
+def price_level(value: float, upcoming: list[float]) -> str:
+    """Is `value` cheap, average or pricey compared with the upcoming values?
+    Splits the upcoming values into thirds. Works for carbon too."""
+    if len(upcoming) < 3 or min(upcoming) == max(upcoming):
+        return "average"
+    below = sum(v < value for v in upcoming) / len(upcoming)
+    if below < 1 / 3:
+        return "cheap"
+    if below >= 2 / 3:
+        return "pricey"
+    return "average"
+
+
 def percent_less(better: float, worse: float) -> float | None:
     if worse <= 0:
         return None  # percentages mean nothing when the price is zero or negative
